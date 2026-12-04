@@ -76,37 +76,47 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
     const flipBookRef = useRef<any>(null);
     const [currentPage, setCurrentPage] = useState<number>(0);
     const [isMobile, setIsMobile] = useState<boolean>(false);
+    const [isReady, setIsReady] = useState<boolean>(false);
     const [lightboxImage, setLightboxImage] = useState<string | null>(null);
     const [dimensions, setDimensions] = useState<{ width: number; height: number }>({
-      width: 450,
-      height: 620,
+      width: 340,
+      height: 520,
     });
 
-    // Detect mobile/tablet viewport and calculate ideal page dimensions
+    // Detect viewport (< 1024px = single-page portrait mode; >= 1024px = double-page spread)
     useEffect(() => {
       const handleResize = () => {
         const width = window.innerWidth;
         const height = window.innerHeight;
-        const mobile = width < 768;
-        setIsMobile(mobile);
+        const portraitMode = width < 1024;
+        setIsMobile(portraitMode);
 
-        if (mobile) {
-          const calculatedWidth = Math.min(width - 24, 380);
-          const calculatedHeight = Math.min(height - 40, 590);
+        if (portraitMode) {
+          const calculatedWidth = Math.min(width - 28, 430);
+          const calculatedHeight = Math.min(height - 116, 610);
           setDimensions({
-            width: Math.max(calculatedWidth, 300),
-            height: Math.max(calculatedHeight, 480),
+            width: Math.max(calculatedWidth, 280),
+            height: Math.max(calculatedHeight, 440),
           });
         } else {
-          // Available height within viewport
-          const availableHeight = height - 40;
+          const maxSpreadPageWidth = Math.floor((width - 140) / 2);
+          const availableHeight = height - 64;
           const calculatedHeight = Math.min(availableHeight, 630);
-          const calculatedWidth = Math.min(Math.round(calculatedHeight * 0.72), 460);
+          const calculatedWidth = Math.min(
+            Math.round(calculatedHeight * 0.72),
+            maxSpreadPageWidth,
+            460
+          );
+          const finalHeight = Math.min(
+            calculatedHeight,
+            Math.round(calculatedWidth / 0.72)
+          );
           setDimensions({
-            width: Math.max(calculatedWidth, 380),
-            height: Math.max(calculatedHeight, 520),
+            width: Math.max(calculatedWidth, 340),
+            height: Math.max(finalHeight, 480),
           });
         }
+        setIsReady(true);
       };
 
       handleResize();
@@ -189,50 +199,52 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
     };
 
     return (
-      <div className="relative flex items-center justify-center w-full max-w-full overflow-hidden">
+      <div className="relative flex flex-col items-center justify-center w-full max-w-full">
         {/* Soft radial backdrop */}
         <div className="absolute inset-0 bg-radial-gradient pointer-events-none opacity-40" />
 
-        {/* Floating Left Page Pill Button: < PREV */}
+        {/* Floating Left Page Pill Button (Desktop 1024px+) */}
         <button
           onClick={() => flipBookRef.current?.pageFlip()?.flipPrev()}
           disabled={currentPage === 0}
-          className="hidden md:flex absolute left-2 lg:left-4 z-40 flex-col items-center justify-center px-3 py-4 rounded-xl bg-white/95 hover:bg-white text-stone-700 hover:text-stone-950 disabled:opacity-20 disabled:cursor-not-allowed shadow-xl border border-stone-200/90 backdrop-blur-md font-mono text-[9px] font-bold tracking-widest cursor-pointer transition-all transform hover:scale-105 active:scale-95"
+          className="hidden lg:flex absolute left-2 xl:left-4 z-40 flex-col items-center justify-center px-3 py-4 rounded-xl bg-white/95 hover:bg-white text-stone-700 hover:text-stone-950 disabled:opacity-20 disabled:cursor-not-allowed shadow-xl border border-stone-200/90 backdrop-blur-md font-mono text-[9px] font-bold tracking-widest cursor-pointer transition-all transform hover:scale-105 active:scale-95"
           title="Previous page (or use Left Arrow key)"
         >
           <ChevronLeft className="w-4 h-4 mb-0.5 text-stone-500" />
           <span>PREV</span>
         </button>
 
-        {/* Floating Right Page Pill Button: NEXT > */}
+        {/* Floating Right Page Pill Button (Desktop 1024px+) */}
         <button
           onClick={() => flipBookRef.current?.pageFlip()?.flipNext()}
           disabled={currentPage >= 7}
-          className="hidden md:flex absolute right-2 lg:right-4 z-40 flex-col items-center justify-center px-3 py-4 rounded-xl bg-white/95 hover:bg-white text-stone-700 hover:text-stone-950 disabled:opacity-20 disabled:cursor-not-allowed shadow-xl border border-stone-200/90 backdrop-blur-md font-mono text-[9px] font-bold tracking-widest cursor-pointer transition-all transform hover:scale-105 active:scale-95"
+          className="hidden lg:flex absolute right-2 xl:right-4 z-40 flex-col items-center justify-center px-3 py-4 rounded-xl bg-white/95 hover:bg-white text-stone-700 hover:text-stone-950 disabled:opacity-20 disabled:cursor-not-allowed shadow-xl border border-stone-200/90 backdrop-blur-md font-mono text-[9px] font-bold tracking-widest cursor-pointer transition-all transform hover:scale-105 active:scale-95"
           title="Next page (or use Right Arrow key)"
         >
           <ChevronRight className="w-4 h-4 mb-0.5 text-stone-500" />
           <span>NEXT</span>
         </button>
 
-        {/* Main 3D HTMLFlipBook (8 pages total, zero-scroll fixed layout) */}
+        {/* Main 3D HTMLFlipBook (mounted only after viewport measurement to prevent StPageFlip collapse) */}
+        {isReady ? (
         <HTMLFlipBook
+          key={`${book.id}-${isMobile ? "portrait" : "spread"}-${dimensions.width}x${dimensions.height}`}
           ref={flipBookRef}
           width={dimensions.width}
           height={dimensions.height}
           size="fixed"
-          minWidth={300}
+          minWidth={280}
           maxWidth={500}
-          minHeight={460}
+          minHeight={440}
           maxHeight={680}
           drawShadow={true}
-          maxShadowOpacity={0.6}
+          maxShadowOpacity={0.55}
           showCover={true}
-          mobileScrollSupport={true}
+          mobileScrollSupport={false}
           usePortrait={isMobile}
-          flippingTime={900}
+          flippingTime={650}
           useMouseEvents={true}
-          swipeDistance={25}
+          swipeDistance={20}
           showPageCorners={true}
           disableFlipByClick={false}
           clickEventForward={true}
@@ -368,14 +380,14 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
                     <span>Inspect</span>
                   </button>
 
-                  {/* Bottom-Left Figure Caption */}
-                  <div className="absolute bottom-1.5 left-2 px-2 py-0.5 rounded bg-black/60 backdrop-blur-sm text-white/95 font-mono text-[8px] max-w-[65%] truncate">
-                    {specimen.figureCaption}
-                  </div>
-
-                  {/* Bottom-Right Gamut Specimen Tag */}
-                  <div className="absolute bottom-1.5 right-2 px-1.5 py-0.5 rounded bg-black/60 backdrop-blur-sm text-white/80 font-mono text-[8px] uppercase tracking-wider">
-                    {specimen.gamut}
+                  {/* Bottom Caption & Gamut Row (Flex prevents collision on narrow screens) */}
+                  <div className="absolute inset-x-2 bottom-1.5 flex items-center justify-between gap-2 pointer-events-none">
+                    <div className="px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-white/95 font-mono text-[8px] truncate min-w-0">
+                      {specimen.figureCaption}
+                    </div>
+                    <div className="px-1.5 py-0.5 rounded bg-black/65 backdrop-blur-sm text-white/80 font-mono text-[7.5px] uppercase tracking-wider flex-shrink-0">
+                      {specimen.gamut}
+                    </div>
                   </div>
                 </div>
 
@@ -445,7 +457,7 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
                 </p>
 
                 {/* Monograph Title */}
-                <h2 className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-stone-900 leading-tight mb-2 truncate">
+                <h2 className="font-serif text-lg sm:text-2xl font-bold tracking-tight text-stone-900 leading-tight mb-2 line-clamp-2">
                   {specimen.monographTitle}
                 </h2>
 
@@ -904,6 +916,41 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
             </div>
           </Page>
         </HTMLFlipBook>
+        ) : (
+          <div
+            style={{ width: dimensions.width, height: dimensions.height }}
+            className="rounded-xl bg-[#FBF9F5]/10 border border-white/10 animate-pulse"
+          />
+        )}
+
+        {/* Mobile & Tablet (< 1024px) Bottom Page Controls */}
+        <div className="lg:hidden mt-3 flex items-center justify-center gap-4 z-40">
+          <button
+            type="button"
+            onClick={() => flipBookRef.current?.pageFlip()?.flipPrev()}
+            disabled={currentPage === 0}
+            aria-label="Previous page"
+            className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-25 text-white font-mono text-[11px] font-semibold border border-white/15 backdrop-blur-md transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="w-3.5 h-3.5" />
+            <span>Prev</span>
+          </button>
+
+          <span className="font-mono text-[11px] text-white/70 tracking-wider">
+            {currentPage + 1} / 8
+          </span>
+
+          <button
+            type="button"
+            onClick={() => flipBookRef.current?.pageFlip()?.flipNext()}
+            disabled={currentPage >= 7}
+            aria-label="Next page"
+            className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-[#FF7018] hover:bg-[#EA5E08] disabled:opacity-25 text-white font-mono text-[11px] font-semibold shadow-md transition-colors cursor-pointer"
+          >
+            <span>Next</span>
+            <ChevronRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
 
         {/* Specimen Inspection Lightbox Modal */}
         {lightboxImage && (
