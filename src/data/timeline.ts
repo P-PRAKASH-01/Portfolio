@@ -5,14 +5,14 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
     id: "milestone-2024",
     year: "2024",
     phase: "PHASE 01",
-    badge: "ACADEMIC GENESIS",
-    title: "Beginning of College Journey & Programming Fundamentals",
+    badge: "THE BEGINNING · KPRIET",
+    title: "B.Tech CSE (AIML) & Core Foundations",
     description:
-      "Commencement of Bachelor's degree in Computer Science Engineering (AIML). Established core fundamentals in computational logic, object-oriented programming, and algorithms.",
+      "Joined KPR Institute of Engineering and Technology (KPRIET), pursuing B.Tech in Computer Science and Engineering (AI & ML). Started building a strong foundation in programming, CS fundamentals, and AI technologies.",
     highlights: [
-      "Core Programming Fundamentals",
-      "Python & Java Object Orientation",
-      "Algorithmic Thinking & Mathematics",
+      "KPRIET · 2024 – 2028",
+      "Programming & CS Core",
+      "AI & ML Foundations",
     ],
     position: {
       quadrant: "upper-left",
@@ -23,14 +23,14 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
     id: "milestone-2025",
     year: "2025",
     phase: "PHASE 02",
-    badge: "SYSTEMS BUILDER",
-    title: "Full-Stack Development, Technical Projects & Practical Learning",
+    badge: "LEARNING BY BUILDING",
+    title: "CollabSpace Android & UI/UX Craft",
     description:
-      "Expansion into modern full-stack web engineering. Architected responsive client applications, integrated relational database models, and constructed practical web software.",
+      "Started developing CollabSpace, a peer-to-peer networking Android application. Explored Java, Kotlin, Android development, application architecture, and UI/UX design.",
     highlights: [
-      "Modern Frontend Frameworks",
-      "Full-Stack Web Engineering",
-      "Database Modeling & API Integration",
+      "CollabSpace Android App",
+      "Java & Kotlin",
+      "App Architecture & UI/UX",
     ],
     position: {
       quadrant: "upper-right",
@@ -41,14 +41,14 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
     id: "milestone-2026",
     year: "2026",
     phase: "PHASE 03",
-    badge: "ACCELERATION & SCALE",
-    title: "Internships, Hackathons, Certifications & Major Project Development",
+    badge: "REAL-WORLD SOLUTIONS",
+    title: "Internship, Freelance & AI Systems",
     description:
-      "Active engagement in national hackathons (CODIENYCH 1.0, SDG NGP AI Innovate), technical credentials (AWS Cloud, Samsung Innovation, NPTEL), and aerospace/AI simulation platforms.",
+      "Completed an internship and shipped Engine Twin (UAV health monitoring), PrepHub (AI career prep), Sri Sai Garments (freelance full-stack), and EV Battery Management research—plus CODIENYCH 1.0, SDG NGP AI Innovate, GitHub Foundations, and NPTEL.",
     highlights: [
-      "24-Hour Competitive Hackathons",
-      "AWS & Samsung Innovation Credentials",
-      "Aerospace & AI Applied Systems",
+      "Internship & Sri Sai Garments",
+      "Engine Twin & PrepHub",
+      "EV Battery Research & Hackathons",
     ],
     position: {
       quadrant: "lower-right",
@@ -59,14 +59,14 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
     id: "milestone-2027",
     year: "2027",
     phase: "PHASE 04",
-    badge: "FUTURE HORIZON // UPCOMING",
-    title: "Future Career Goals & Professional Development",
+    badge: "ENGINEERING FORWARD",
+    title: "Software Engineer & AI-Integrated Apps",
     description:
-      "Transition into professional industry engineering. Targeting high-impact software engineering, scalable cloud infrastructure, and intelligent AI-integrated applications.",
+      "Focused on becoming a Software Engineer specializing in AI-integrated full-stack applications—prioritizing Java, DSA, system design, backend engineering, and LLM integration for internships and 2028 placements.",
     highlights: [
-      "Enterprise Software Engineering",
-      "Production-Scale System Design",
-      "Continuous Professional Mastery",
+      "Java, DSA & System Design",
+      "Backend & AI/LLM Integration",
+      "2028 Placements Ready",
     ],
     isUpcoming: true,
     position: {

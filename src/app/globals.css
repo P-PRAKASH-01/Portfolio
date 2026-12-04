@@ -124,6 +124,128 @@ body {
   scrollbar-width: none;
 }
 
+/* Mobile 3D Curved Book Carousel: physical hardcover geometry, spine, and page block. */
+.arc-book-scene {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(9.5rem, 42vw, 12.25rem);
+  height: clamp(13.75rem, 58vw, 17.5rem);
+  transform-style: preserve-3d;
+}
+
+.arc-book-pages {
+  position: absolute;
+  inset: 0.38rem -0.36rem 0.38rem 0.55rem;
+  transform: translateZ(-10px) translateX(0.24rem) translateY(0.14rem);
+  border: 1px solid rgba(232, 222, 201, 0.72);
+  border-radius: 2px 5px 5px 2px;
+  background: repeating-linear-gradient(
+    0deg,
+    #e7dfcf 0px,
+    #fffdf7 1px,
+    #d8cfbe 2px,
+    #faf6eb 3px
+  );
+  box-shadow: 6px 12px 22px rgba(0, 0, 0, 0.5);
+}
+
+.arc-book-cover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-width: 1px;
+  border-radius: 3px 6px 6px 3px;
+}
+
+.arc-book-spine {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0.85rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+.arc-book-grain,
+.arc-book-light {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+}
+
+.arc-book-grain {
+  opacity: 0.14;
+  background-image: repeating-linear-gradient(
+    115deg,
+    transparent 0,
+    rgba(255, 255, 255, 0.12) 1px,
+    transparent 2px,
+    transparent 5px
+  );
+  mix-blend-mode: soft-light;
+}
+
+.arc-book-light {
+  background: linear-gradient(
+    122deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    transparent 28%,
+    transparent 72%,
+    rgba(0, 0, 0, 0.24) 100%
+  );
+}
+
+.arc-book-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.85rem 0.75rem 0.85rem 1.2rem;
+}
+
+.arc-book-art {
+  position: relative;
+  height: clamp(4.75rem, 19vw, 6.25rem);
+  margin-top: 0.75rem;
+  overflow: hidden;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+
+/* Desktop Automatic Horizontal Book Carousel */
+@keyframes desktopBookMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.desktop-book-marquee {
+  animation: desktopBookMarquee 34s linear infinite;
+  will-change: transform;
+}
+
+.desktop-book-marquee:hover,
+.desktop-book-marquee:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-book-marquee {
+    animation: none;
+  }
+}
+
 /* 3D Perspective for Bookshelf */
 .perspective-1000 {
   perspective: 1000px;

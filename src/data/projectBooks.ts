@@ -1003,6 +1003,175 @@ export const PROJECT_BOOKS: ProjectBook[] = [
       readingDuration: "5 min reading duration",
     },
   },
+  {
+    id: "cafe-shop",
+    volumeNumber: "VOL. 06",
+    name: "Cafe Shop",
+    category: "Web Engineering",
+    tagline: "Artisan Coffeehouse Storefront & Interactive Menu Experience",
+    edition: "FIRST EDITION // WEB APPLICATION",
+    description:
+      "A responsive cafe and specialty coffee web application featuring curated menu categories, warm editorial branding, and an interactive ordering storefront.",
+    tech: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
+    image: "/assets/projects/specimen-cafeshop.jpg",
+    github: "https://github.com/P-PRAKASH-01/Cafe-shop",
+    live: "none",
+    theme: {
+      coverBg: "#2C1810",
+      coverGradient: "linear-gradient(135deg, #2C1810 0%, #4A2818 100%)",
+      coverText: "#FBF7F2",
+      accent: "#D97706",
+      spineBg: "#3E2216",
+      spineText: "#FBF7F2",
+      badgeBg: "rgba(217, 119, 6, 0.16)",
+      badgeText: "#FBBF24",
+    },
+    summary: {
+      problem:
+        "Local specialty coffeehouses often rely on static PDF menus or generic templates that fail to convey warmth, craft, and effortless browsing on mobile.",
+      solution:
+        "Cafe Shop delivers an inviting, fast-loading web storefront with structured beverage categories, visual menu cards, and responsive navigation.",
+      architecture:
+        "Lightweight client-side architecture using semantic HTML5, modular CSS3 layout grids, and vanilla JavaScript for interactive menu browsing and cart state.",
+      implementation:
+        "Crafted custom warm espresso and cream color tokens, responsive grid breakpoints, and smooth UI transitions tailored for quick mobile ordering.",
+      outcomes:
+        "Clean, dependency-free storefront published on GitHub with sub-second page rendering across desktop and mobile viewports.",
+    },
+    pages: [
+      {
+        pageNumber: 1,
+        chapterNumber: "01",
+        chapterTitle: "Project Identity & Cover",
+        content: {
+          heading: "Cafe Shop: Specialty Coffee Storefront",
+          subheading: "WEB ENGINEERING // VOLUME 06",
+          abstract:
+            "Cafe Shop pairs warm hospitality aesthetics with crisp frontend engineering—offering an intuitive digital menu and ordering experience for artisan coffee lovers.",
+          keyPoints: [
+            { label: "Repository", text: "P-PRAKASH-01/Cafe-shop" },
+            { label: "Core Stack", text: "HTML5 · CSS3 · JavaScript · Responsive UI" },
+          ],
+        },
+      },
+      {
+        pageNumber: 2,
+        chapterNumber: "02",
+        chapterTitle: "Design & Brand Context",
+        content: {
+          heading: "Warm Editorial Hospitality on the Web",
+          subheading: "UX & VISUAL DIRECTION",
+          paragraphs: [
+            "Specialty coffee culture thrives on atmosphere, craft, and tactile warmth. Cafe Shop translates that physical coffeehouse feeling into a clean browser experience.",
+            "Menu items, roast notes, and pricing are organized into scannable visual cards so visitors can browse drinks and pastries effortlessly on any screen.",
+          ],
+          keyPoints: [
+            { label: "Visual System", text: "Espresso brown, warm cream, and amber accent palette" },
+            { label: "Mobile Experience", text: "Touch-friendly category navigation and fluid card grids" },
+          ],
+        },
+      },
+      {
+        pageNumber: 3,
+        chapterNumber: "03",
+        chapterTitle: "Frontend Architecture",
+        content: {
+          heading: "Lightweight Semantic Architecture",
+          subheading: "SYSTEM STRUCTURE",
+          paragraphs: [
+            "Built without heavy framework overhead so pages render instantaneously on mobile connections.",
+          ],
+          architectureSteps: [
+            { step: "Semantic Layout", detail: "Structured HTML5 sections for hero, featured brews, menu catalogue, and contact.", tag: "MARKUP" },
+            { step: "Responsive Grid", detail: "CSS3 Flexbox and Grid layouts adapting seamlessly from phone to widescreen.", tag: "STYLING" },
+            { step: "Interactive Controls", detail: "Vanilla JavaScript powers menu filtering, selection states, and UI interactions.", tag: "LOGIC" },
+          ],
+        },
+      },
+      {
+        pageNumber: 4,
+        chapterNumber: "04",
+        chapterTitle: "Technology Stack",
+        content: {
+          heading: "Core Web Technologies",
+          subheading: "IMPLEMENTATION DETAILS",
+          techStackDetailed: [
+            { name: "HTML5", role: "Accessible semantic document landmarks and structured product sections", category: "Markup" },
+            { name: "CSS3", role: "Custom typography hierarchy, warm espresso palette, and responsive grids", category: "Styling" },
+            { name: "JavaScript", role: "Interactive menu controls and dynamic client-side storefront behavior", category: "Runtime" },
+          ],
+          metrics: [
+            { label: "Runtime Dependencies", value: "0", context: "Zero external bundle bloat" },
+            { label: "Viewport Support", value: "100%", context: "Fluid mobile, tablet, and desktop layouts" },
+          ],
+        },
+      },
+      {
+        pageNumber: 5,
+        chapterNumber: "05",
+        chapterTitle: "Storefront Features",
+        content: {
+          heading: "Key Storefront Highlights",
+          subheading: "IMPLEMENTED WORKFLOWS",
+          paragraphs: [
+            "Designed to showcase signature beverages alongside clean ordering and contact pathways.",
+          ],
+          keyPoints: [
+            { label: "Curated Menu", text: "Categorized espresso, cold brew, and bakery selections with clear pricing." },
+            { label: "Responsive Cards", text: "Balanced photography and typography across all viewport widths." },
+            { label: "Brand Cohesion", text: "Consistent warm coffeehouse tones and accessible contrast." },
+          ],
+        },
+      },
+      {
+        pageNumber: 6,
+        chapterNumber: "06",
+        chapterTitle: "Summary & Links",
+        content: {
+          heading: "Repository Overview",
+          subheading: "SOURCE & DEPLOYMENT",
+          paragraphs: [
+            "Cafe Shop demonstrates clean frontend fundamentals—combining visual storytelling with lightweight, maintainable web code.",
+          ],
+          links: [
+            { label: "GitHub Repository", url: "https://github.com/P-PRAKASH-01/Cafe-shop", type: "github" },
+          ],
+        },
+      },
+    ],
+    specimen: {
+      folioLeft: "FOLIO 12 • SPECIMEN PLATE",
+      artifactTitle: "ARTIFACT 06 // CAFE SHOP SPECIMEN",
+      paperType: "160 GSM Archival\nCOLD PRESSED LINEN",
+      image: "/assets/projects/specimen-cafeshop.jpg",
+      figureCaption: "• Fig. 6.1 — Specialty Coffeehouse Storefront & Menu",
+      gamut: "WARM • ESPRESSO DCI-P3",
+      quote: "“Good hospitality begins the moment a visitor opens the menu.”",
+      quoteSource: "— Cafe Shop Design Notes, Volume VI",
+      chromatics: [
+        { name: "Espresso", hex: "#2C1810" },
+        { name: "Crema Amber", hex: "#D97706" },
+        { name: "Warm Linen", hex: "#FBF7F2" },
+      ],
+      editionStamp: "ED. 01 / 2025",
+      badge: "WEB ENGINEERING",
+      badgeBg: "#4A2818",
+      badgeText: "#FFFFFF",
+      folioRight: "FOLIO 13 • MONOGRAPH",
+      phase: "FRONTEND ENGINEERING • PHASE I",
+      monographTitle: "Cafe Shop: Storefront Craft",
+      role: { title: "Frontend Developer", subtitle: "UI Design & Web Build" },
+      cycle: { duration: "2 Weeks", subtitle: "Design to Repository" },
+      metric: { value: "0 KB", label: "Framework Overhead" },
+      dropCap: "C",
+      monographParagraphs: [
+        "afe Shop was built to explore how warm editorial branding and lightweight frontend code can elevate a neighborhood coffeehouse storefront.",
+        "By keeping dependencies minimal and focusing on typography, photography, and responsive grid discipline, the experience loads rapidly and feels inviting on every device.",
+      ],
+      tags: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
+      readingDuration: "4 min reading duration",
+    },
+  },
 ];
 
 // Repository-grounded copy for the magazine pages. Keep these descriptions tied

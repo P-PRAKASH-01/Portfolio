@@ -25,19 +25,21 @@ export function CertificatesSection() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      className="py-24 border-t border-white/10 bg-transparent relative"
+      className="py-24 border-t border-[#14161F]/10 dark:border-white/10 bg-transparent relative"
     >
       <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header with Controls */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
-            <div className="section-tag text-[#FF7018] mb-2">
-              <span>{"// 03. VERIFIED CREDENTIALS"}</span>
+            <div className="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#EA580C] dark:text-[#FF7018]">
+              <span>03</span>
+              <span className="h-px w-8 bg-[#FF7018]/70" />
+              <span>Credentials</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white font-serif">
-              Certificates &amp; Credentials
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#14161F] dark:text-white font-serif">
+              Certificates &amp; Recognition
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-[#B5B5BE] max-w-xl">
+            <p className="mt-2.5 text-sm sm:text-base text-[#474B59] dark:text-[#B5B5BE] max-w-xl">
               Accredited certifications across cloud infrastructure, database management, programming paradigms, and national hackathons.
             </p>
           </div>
@@ -46,7 +48,7 @@ export function CertificatesSection() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => scroll("prev")}
-              className="w-10 h-10 rounded-md border border-white/10 hover:border-[#FF7018]/50 bg-[#15161D] flex items-center justify-center text-[#B5B5BE] hover:text-white transition-all transform hover:scale-105 active:scale-95 cursor-pointer"
+              className="w-10 h-10 rounded-md border border-[#14161F]/15 dark:border-white/10 hover:border-[#FF7018]/50 bg-[#FFFDF9]/90 dark:bg-[#15161D] flex items-center justify-center text-[#474B59] dark:text-[#B5B5BE] hover:text-[#14161F] dark:hover:text-white transition-all transform hover:scale-105 active:scale-95 cursor-pointer"
               aria-label="Scroll previous certificates"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -72,23 +74,23 @@ export function CertificatesSection() {
               <motion.div
                 key={cert.id}
                 whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                className="min-w-[280px] sm:min-w-[340px] md:min-w-[360px] snap-start bg-[#15161D] border border-white/10 hover:border-[#FF7018]/50 rounded-xl p-4 flex flex-col justify-between group shadow-technical hover:shadow-technical-elevated cursor-pointer transition-colors duration-200"
+                className="min-w-[280px] sm:min-w-[340px] md:min-w-[360px] snap-start bg-[#FFFDF9]/90 dark:bg-[#15161D] backdrop-blur-md border border-[#14161F]/10 dark:border-white/10 hover:border-[#FF7018]/50 rounded-xl p-4 flex flex-col justify-between group shadow-technical hover:shadow-technical-elevated cursor-pointer transition-colors duration-200"
                 onClick={() => setSelectedCertificate(cert)}
               >
                 <div>
                   {/* Card Index Bar */}
-                  <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10 font-mono text-[11px] text-[#777984]">
-                    <span className="flex items-center gap-1 font-semibold text-[#B5B5BE]">
+                  <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#14161F]/10 dark:border-white/10 font-mono text-[11px] text-[#6B7080] dark:text-[#777984]">
+                    <span className="flex items-center gap-1.5 font-medium text-[#474B59] dark:text-[#B5B5BE]">
                       <Award className="w-3.5 h-3.5 text-[#FF7018]" />
-                      <span>CERT_{certIndex}</span>
+                      <span>{certIndex}</span>
                     </span>
-                    <span className="px-1.5 py-0.5 rounded bg-[#101116] border border-white/5 text-[10px] text-[#B5B5BE]">
+                    <span className="text-[11px] text-[#6B7080] dark:text-[#777984]">
                       {cert.year}
                     </span>
                   </div>
 
                   {/* Thumbnail Image */}
-                  <div className="relative aspect-video rounded-lg overflow-hidden mb-3.5 bg-[#101116] border border-white/10">
+                  <div className="relative aspect-video rounded-lg overflow-hidden mb-3.5 bg-[#F3EFE6] dark:bg-[#101116] border border-[#14161F]/10 dark:border-white/10">
                     <Image
                       src={cert.image}
                       alt={cert.title}
@@ -96,7 +98,7 @@ export function CertificatesSection() {
                       sizes="(max-width: 768px) 280px, 360px"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-[#090A10]/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="absolute inset-0 bg-[#090A10]/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#FF7018] text-white font-mono text-xs font-bold shadow-lg">
                         <Eye className="w-3.5 h-3.5" /> Inspect
                       </span>
@@ -104,15 +106,15 @@ export function CertificatesSection() {
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-sm sm:text-base font-bold text-white tracking-tight line-clamp-2 mb-1 group-hover:text-[#FF7018] transition-colors">
+                  <h3 className="text-sm sm:text-base font-bold text-[#14161F] dark:text-white tracking-tight line-clamp-2 mb-1 group-hover:text-[#EA580C] dark:group-hover:text-[#FF7018] transition-colors">
                     {cert.title}
                   </h3>
                 </div>
 
                 {/* Issuer Footer */}
-                <div className="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono text-[#B5B5BE]">
+                <div className="mt-3 pt-3 border-t border-[#14161F]/10 dark:border-white/10 flex items-center justify-between text-xs text-[#474B59] dark:text-[#B5B5BE]">
                   <span className="truncate pr-2">{cert.issuer}</span>
-                  <span className="text-[10px] text-emerald-400 flex-shrink-0 font-semibold">[VERIFIED]</span>
+                  <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 flex-shrink-0">Verified</span>
                 </div>
               </motion.div>
             );

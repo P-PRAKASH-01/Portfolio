@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { motion } from "motion/react";
-import { Phone, Mail, Send, Check, AlertCircle, Loader2, Terminal, Radio } from "lucide-react";
+import { Phone, Mail, Send, Check, AlertCircle, Loader2 } from "lucide-react";
 import { EMAILJS_CONFIG, PERSONAL_INFO } from "@/data/portfolio";
 
 export function ContactSection() {
@@ -72,7 +72,7 @@ export function ContactSection() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="py-24 border-t border-white/10 bg-transparent"
+      className="py-24 border-t border-[#14161F]/10 dark:border-white/10 bg-transparent"
     >
       <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -84,31 +84,32 @@ export function ContactSection() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5"
           >
-            <div className="section-tag text-[#FF7018] mb-2 font-mono text-xs flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#FF7018]" />
-              <span>{"// 06. DIRECT TRANSMISSION"}</span>
+            <div className="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#EA580C] dark:text-[#FF7018]">
+              <span>06</span>
+              <span className="h-px w-8 bg-[#FF7018]/70" />
+              <span>Contact</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4 font-serif">
-              Initiate Contact
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#14161F] dark:text-white mb-4 font-serif">
+              Let&apos;s build something remarkable.
             </h2>
-            <p className="text-sm sm:text-base text-[#B5B5BE] mb-8 leading-relaxed">
-              Open for engineering roles, technical internships, and collaborative development.
+            <p className="text-sm sm:text-base text-[#474B59] dark:text-[#B5B5BE] mb-8 leading-relaxed">
+              Open for design-engineering roles, technical internships, and creative collaborations.
             </p>
 
             <div className="space-y-4 mb-8">
               {/* Phone Channel */}
               <motion.div
                 whileHover={{ y: -3, transition: { duration: 0.2 } }}
-                className="p-4 rounded-xl bg-[#15161D] border border-white/10 hover:border-[#FF7018]/40 flex items-center gap-4 cursor-default shadow-xs transition-colors"
+                className="p-4 rounded-xl bg-[#FFFDF9]/90 dark:bg-[#15161D] backdrop-blur-md border border-[#14161F]/10 dark:border-white/10 hover:border-[#FF7018]/40 flex items-center gap-4 cursor-default shadow-xs transition-colors"
               >
-                <div className="w-10 h-10 rounded-lg bg-[#101116] border border-white/5 flex items-center justify-center text-[#FF7018] flex-shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-[#F3EFE6] dark:bg-[#101116] border border-[#14161F]/10 dark:border-white/5 flex items-center justify-center text-[#FF7018] flex-shrink-0">
                   <Phone className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-[11px] font-mono uppercase tracking-wider text-[#777984]">
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-[#6B7080] dark:text-[#777984]">
                     Direct Line
                   </p>
-                  <p className="text-sm font-bold font-mono text-white">
+                  <p className="text-sm font-bold font-mono text-[#14161F] dark:text-white">
                     {PERSONAL_INFO.phone}
                   </p>
                 </div>
@@ -117,18 +118,18 @@ export function ContactSection() {
               {/* Email Channel */}
               <motion.div
                 whileHover={{ y: -3, transition: { duration: 0.2 } }}
-                className="p-4 rounded-xl bg-[#15161D] border border-white/10 hover:border-[#FF7018]/40 flex items-center gap-4 cursor-default shadow-xs transition-colors"
+                className="p-4 rounded-xl bg-[#FFFDF9]/90 dark:bg-[#15161D] backdrop-blur-md border border-[#14161F]/10 dark:border-white/10 hover:border-[#FF7018]/40 flex items-center gap-4 cursor-default shadow-xs transition-colors"
               >
-                <div className="w-10 h-10 rounded-lg bg-[#101116] border border-white/5 flex items-center justify-center text-[#FF7018] flex-shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-[#F3EFE6] dark:bg-[#101116] border border-[#14161F]/10 dark:border-white/5 flex items-center justify-center text-[#FF7018] flex-shrink-0">
                   <Mail className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-[11px] font-mono uppercase tracking-wider text-[#777984]">
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-[#6B7080] dark:text-[#777984]">
                     Electronic Mail
                   </p>
                   <a
                     href={`mailto:${PERSONAL_INFO.email}`}
-                    className="text-sm font-bold font-mono text-white hover:text-[#FF7018] transition-colors"
+                    className="text-sm font-bold font-mono text-[#14161F] dark:text-white hover:text-[#FF7018] transition-colors"
                   >
                     {PERSONAL_INFO.email}
                   </a>
@@ -138,8 +139,8 @@ export function ContactSection() {
 
             {/* Social Signal Buttons */}
             <div>
-              <p className="text-xs font-mono uppercase tracking-wider text-[#777984] mb-3">
-                {"// External Profiles"}
+              <p className="text-xs uppercase tracking-[0.14em] text-[#6B7080] dark:text-[#777984] mb-3">
+                Connect
               </p>
               <div className="flex gap-2.5">
                 <motion.a
@@ -149,7 +150,7 @@ export function ContactSection() {
                   aria-label="LinkedIn Profile"
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.96 }}
-                  className="px-3.5 py-2 rounded-md border border-white/10 hover:border-[#FF7018] bg-[#15161D] font-mono text-xs font-medium text-[#B5B5BE] hover:text-white transition-colors shadow-sm"
+                  className="px-3.5 py-2 rounded-md border border-[#14161F]/15 dark:border-white/10 hover:border-[#FF7018] bg-[#FFFDF9]/90 dark:bg-[#15161D] font-mono text-xs font-medium text-[#474B59] dark:text-[#B5B5BE] hover:text-[#14161F] dark:hover:text-white transition-colors shadow-sm"
                 >
                   LinkedIn
                 </motion.a>
@@ -160,16 +161,18 @@ export function ContactSection() {
                   aria-label="GitHub Profile"
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.96 }}
-                  className="px-3.5 py-2 rounded-md border border-white/10 hover:border-[#FF7018] bg-[#15161D] font-mono text-xs font-medium text-[#B5B5BE] hover:text-white transition-colors shadow-sm"
+                  className="px-3.5 py-2 rounded-md border border-[#14161F]/15 dark:border-white/10 hover:border-[#FF7018] bg-[#FFFDF9]/90 dark:bg-[#15161D] font-mono text-xs font-medium text-[#474B59] dark:text-[#B5B5BE] hover:text-[#14161F] dark:hover:text-white transition-colors shadow-sm"
                 >
                   GitHub
                 </motion.a>
                 <motion.a
                   href={PERSONAL_INFO.socials.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label="Instagram Profile"
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.96 }}
-                  className="px-3.5 py-2 rounded-md border border-white/10 hover:border-[#FF7018] bg-[#15161D] font-mono text-xs font-medium text-[#B5B5BE] hover:text-white transition-colors shadow-sm"
+                  className="px-3.5 py-2 rounded-md border border-[#14161F]/15 dark:border-white/10 hover:border-[#FF7018] bg-[#FFFDF9]/90 dark:bg-[#15161D] font-mono text-xs font-medium text-[#474B59] dark:text-[#B5B5BE] hover:text-[#14161F] dark:hover:text-white transition-colors shadow-sm"
                 >
                   Instagram
                 </motion.a>
@@ -185,25 +188,26 @@ export function ContactSection() {
             transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
-            <div className="bg-[#15161D] border border-white/10 rounded-xl p-6 sm:p-8 shadow-technical-elevated">
-              <div className="flex items-center justify-between pb-4 mb-6 border-b border-white/10 font-mono text-xs text-[#777984]">
-                <span className="flex items-center gap-1.5 font-bold text-white">
-                  <Terminal className="w-3.5 h-3.5 text-[#FF7018]" />
-                  <span>TRANSMISSION_DISPATCH_FORM</span>
+            <div className="bg-[#FFFDF9]/92 dark:bg-[#15161D] backdrop-blur-md border border-[#14161F]/10 dark:border-white/10 rounded-xl p-6 sm:p-8 shadow-technical-elevated">
+              <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#14161F]/10 dark:border-white/10 text-xs text-[#6B7080] dark:text-[#777984]">
+                <span className="font-serif italic text-base text-[#14161F] dark:text-white">
+                  Send a note
                 </span>
-                <span className="text-emerald-400 font-semibold">[READY]</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B7080] dark:text-[#777984]">
+                  Response &lt; 24h
+                </span>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                 {status === "success" && (
-                  <div className="p-4 bg-emerald-500/10 text-emerald-400 rounded-lg border border-emerald-500/20 text-xs font-mono flex items-center gap-3">
+                  <div className="p-4 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 rounded-lg border border-emerald-500/20 text-xs font-mono flex items-center gap-3">
                     <Check className="w-4 h-4 flex-shrink-0" />
                     <span>{statusMessage}</span>
                   </div>
                 )}
 
                 {status === "error" && (
-                  <div className="p-4 bg-red-500/10 text-red-400 rounded-lg border border-red-500/20 text-xs font-mono flex items-center gap-3">
+                  <div className="p-4 bg-red-500/10 text-red-600 dark:text-red-400 rounded-lg border border-red-500/20 text-xs font-mono flex items-center gap-3">
                     <AlertCircle className="w-4 h-4 flex-shrink-0" />
                     <span>{statusMessage}</span>
                   </div>
@@ -211,8 +215,8 @@ export function ContactSection() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
-                    <label htmlFor="from_name" className="text-xs font-mono font-medium text-[#B5B5BE]">
-                      IDENTIFIER // NAME *
+                    <label htmlFor="from_name" className="text-xs font-medium text-[#474B59] dark:text-[#B5B5BE]">
+                      Name
                     </label>
                     <input
                       type="text"
@@ -220,10 +224,10 @@ export function ContactSection() {
                       name="from_name"
                       value={formData.from_name}
                       onChange={(e) => setFormData({ ...formData, from_name: e.target.value })}
-                      placeholder="e.g. Alex Mercer"
-                      className={`w-full bg-[#101116] border ${
-                        errors.from_name ? "border-[#EF4444]" : "border-white/10"
-                      } rounded-md px-3.5 py-2.5 text-sm text-white placeholder-[#777984] focus:outline-none focus:border-[#FF7018] transition-colors`}
+                      placeholder="Alex Mercer"
+                      className={`w-full bg-[#F3EFE6] dark:bg-[#101116] border ${
+                        errors.from_name ? "border-[#EF4444]" : "border-[#14161F]/12 dark:border-white/10"
+                      } rounded-md px-3.5 py-2.5 text-sm text-[#14161F] dark:text-white placeholder-[#6B7080] dark:placeholder-[#777984] focus:outline-none focus:border-[#FF7018] transition-colors`}
                     />
                     {errors.from_name && (
                       <p className="text-[#EF4444] text-[11px] font-mono mt-1">{errors.from_name}</p>
@@ -231,8 +235,8 @@ export function ContactSection() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="from_email" className="text-xs font-mono font-medium text-[#B5B5BE]">
-                      RETURN CHANNEL // EMAIL *
+                    <label htmlFor="from_email" className="text-xs font-medium text-[#474B59] dark:text-[#B5B5BE]">
+                      Email
                     </label>
                     <input
                       type="email"
@@ -240,10 +244,10 @@ export function ContactSection() {
                       name="from_email"
                       value={formData.from_email}
                       onChange={(e) => setFormData({ ...formData, from_email: e.target.value })}
-                      placeholder="e.g. alex@company.com"
-                      className={`w-full bg-[#101116] border ${
-                        errors.from_email ? "border-[#EF4444]" : "border-white/10"
-                      } rounded-md px-3.5 py-2.5 text-sm text-white placeholder-[#777984] focus:outline-none focus:border-[#FF7018] transition-colors`}
+                      placeholder="alex@company.com"
+                      className={`w-full bg-[#F3EFE6] dark:bg-[#101116] border ${
+                        errors.from_email ? "border-[#EF4444]" : "border-[#14161F]/12 dark:border-white/10"
+                      } rounded-md px-3.5 py-2.5 text-sm text-[#14161F] dark:text-white placeholder-[#6B7080] dark:placeholder-[#777984] focus:outline-none focus:border-[#FF7018] transition-colors`}
                     />
                     {errors.from_email && (
                       <p className="text-[#EF4444] text-[11px] font-mono mt-1">{errors.from_email}</p>
@@ -252,8 +256,8 @@ export function ContactSection() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="message" className="text-xs font-mono font-medium text-[#B5B5BE]">
-                    DISPATCH CONTENT // MESSAGE *
+                  <label htmlFor="message" className="text-xs font-medium text-[#474B59] dark:text-[#B5B5BE]">
+                    Message
                   </label>
                   <textarea
                     id="message"
@@ -261,10 +265,10 @@ export function ContactSection() {
                     rows={4}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Enter project requirements, inquiry details, or collaborative inquiry..."
-                    className={`w-full bg-[#101116] border ${
-                      errors.message ? "border-[#EF4444]" : "border-white/10"
-                    } rounded-md px-3.5 py-2.5 text-sm text-white placeholder-[#777984] focus:outline-none focus:border-[#FF7018] transition-colors`}
+                    placeholder="Tell me about your project, role, or idea..."
+                    className={`w-full bg-[#F3EFE6] dark:bg-[#101116] border ${
+                      errors.message ? "border-[#EF4444]" : "border-[#14161F]/12 dark:border-white/10"
+                    } rounded-md px-3.5 py-2.5 text-sm text-[#14161F] dark:text-white placeholder-[#6B7080] dark:placeholder-[#777984] focus:outline-none focus:border-[#FF7018] transition-colors`}
                   />
                   {errors.message && (
                     <p className="text-[#EF4444] text-[11px] font-mono mt-1">{errors.message}</p>
@@ -276,17 +280,17 @@ export function ContactSection() {
                   whileTap={{ scale: 0.98 }}
                   type="submit"
                   disabled={status === "loading"}
-                  className="w-full py-3.5 px-6 rounded-md bg-[#FF7018] hover:bg-[#EA5E08] text-white font-mono text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(255,112,24,0.35)] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                  className="w-full py-3.5 px-6 rounded-md bg-[#FF7018] hover:bg-[#EA5E08] text-white text-xs font-semibold tracking-wide transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(255,112,24,0.35)] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {status === "loading" ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin text-white" />
-                      <span>DISPATCHING TRANSMISSION...</span>
+                      <span>Sending...</span>
                     </>
                   ) : (
                     <>
                       <Send className="w-4 h-4 text-white" />
-                      <span>DISPATCH TRANSMISSION</span>
+                      <span>Send Message</span>
                     </>
                   )}
                 </motion.button>

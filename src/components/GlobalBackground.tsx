@@ -1,8 +1,12 @@
 "use client";
 
 import React, { useMemo } from "react";
+import Image from "next/image";
+import { useTheme } from "./ThemeProvider";
 
 export function GlobalBackground() {
+  const { theme } = useTheme();
+  const isDay = theme === "light";
   // Statically seed 24 subtle ambient particles with diverse positions, sizes, and colors
   // Keeping this deterministic prevents hydration mismatch and avoids continuous React re-renders
   const particles = useMemo(() => [
@@ -29,8 +33,50 @@ export function GlobalBackground() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none bg-[#090A10]"
+      className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none bg-[#F6F2EA] dark:bg-[#090A10] transition-colors duration-700"
     >
+      {/* =================================================================== */}
+      {/* LAYER 0: DAY & NIGHT MINECRAFT-INSPIRED SHADER BACKGROUNDS          */}
+      {/* =================================================================== */}
+      <div
+        className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+          isDay ? "opacity-0" : "opacity-100"
+        }`}
+      >
+        <Image
+          src="/backgrounds/bg-night.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center scale-[1.02] blur-[1px] brightness-125 contrast-[1.05]"
+        />
+      </div>
+
+      <div
+        className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+          isDay ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        <Image
+          src="/backgrounds/bg-day.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center scale-[1.02] blur-[1px] brightness-105 contrast-[1.04]"
+        />
+      </div>
+
+      {/* Atmospheric Readability Scrim (Warm sunlit veil for Day, Obsidian veil for Night) */}
+      <div
+        className="absolute inset-0 transition-colors duration-700"
+        style={{
+          background: isDay
+            ? "linear-gradient(180deg, rgba(246, 242, 234, 0.56) 0%, rgba(246, 242, 234, 0.68) 55%, rgba(246, 242, 234, 0.78) 100%)"
+            : "linear-gradient(180deg, rgba(9, 10, 16, 0.34) 0%, rgba(9, 10, 16, 0.44) 55%, rgba(9, 10, 16, 0.58) 100%)",
+        }}
+      />
+
       {/* =================================================================== */}
       {/* LAYER 1: ULTRA-SUBTLE TECHNICAL ENGINEERING GRID                     */}
       {/* =================================================================== */}
@@ -104,10 +150,11 @@ export function GlobalBackground() {
       {/* LAYER 4: ARCHITECTURAL LIGHT VIGNETTE OVERLAY                       */}
       {/* =================================================================== */}
       <div
-        className="absolute inset-0 pointer-events-none"
+        className="absolute inset-0 pointer-events-none transition-opacity duration-700"
         style={{
-          background:
-            "radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(9, 10, 16, 0.6) 100%)",
+          background: isDay
+            ? "radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(214, 204, 186, 0.35) 100%)"
+            : "radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(9, 10, 16, 0.32) 100%)",
         }}
       />
     </div>

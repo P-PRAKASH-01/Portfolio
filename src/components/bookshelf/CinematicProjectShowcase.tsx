@@ -85,24 +85,24 @@ function ProjectScene({ book, index, onOpen }: { book: ProjectBook; index: numbe
               animate={shouldReduceMotion || isInView ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.7, ease, delay: shouldReduceMotion ? 0 : 0.12 }}
             >
-              <div className="mb-4 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#FF7018] sm:text-xs">
+              <div className="mb-4 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#EA580C] dark:text-[#FF7018] sm:text-xs">
                 <span>{String(index + 1).padStart(2, "0")}</span>
                 <span className="h-px w-10 bg-[#FF7018]/70" />
                 <span>{book.category}</span>
               </div>
               <h3
                 id={`project-title-${book.id}`}
-                className="max-w-xl font-serif text-3xl font-semibold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-5xl"
+                className="max-w-xl font-serif text-3xl font-semibold leading-[1.08] tracking-tight text-[#14161F] dark:text-white sm:text-4xl lg:text-5xl"
               >
                 {book.name}
               </h3>
-              <p className="mt-3 font-serif text-lg italic text-white/65 sm:text-xl">{book.tagline}</p>
-              <p className="mt-5 max-w-xl text-sm leading-7 text-[#B5B5BE] sm:text-base">
+              <p className="mt-3 font-serif text-lg italic text-[#474B59] dark:text-white/65 sm:text-xl">{book.tagline}</p>
+              <p className="mt-5 max-w-xl text-sm leading-7 text-[#474B59] dark:text-[#B5B5BE] sm:text-base">
                 {book.summary.solution}
               </p>
               <div className="mt-6 flex flex-wrap gap-2" aria-label={`${book.name} technologies`}>
                 {book.tech.map((technology) => (
-                  <span key={technology} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-[10px] text-white/70 sm:text-[11px]">
+                  <span key={technology} className="rounded-full border border-[#14161F]/12 dark:border-white/10 bg-[#FFFDF9]/85 dark:bg-white/[0.03] px-3 py-1.5 font-mono text-[10px] text-[#474B59] dark:text-white/70 sm:text-[11px]">
                     {technology}
                   </span>
                 ))}

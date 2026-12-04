@@ -37,7 +37,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="font-sans bg-[#090A10] text-[#FFFFFF] antialiased selection:bg-[#FF7018] selection:text-white min-h-screen relative"
+        className="font-sans bg-[#F6F2EA] dark:bg-[#090A10] text-[#14161F] dark:text-[#FFFFFF] antialiased selection:bg-[#FF7018] selection:text-white min-h-screen relative"
       >
         <ThemeProvider>
           <GlobalBackground />

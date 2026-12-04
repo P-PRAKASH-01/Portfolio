@@ -9,11 +9,13 @@ import {
   useReducedMotion,
   useMotionValue,
 } from "motion/react";
-import { Compass } from "lucide-react";
 import { TIMELINE_MILESTONES } from "@/data/timeline";
 import { TimelineMilestone } from "@/types";
+import { useTheme } from "./ThemeProvider";
 
 export function ExperienceSection() {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
   const containerRef = useRef<HTMLDivElement>(null);
   const [hoveredMilestone, setHoveredMilestone] = useState<string | null>(null);
   const shouldReduceMotion = useReducedMotion();
@@ -79,33 +81,26 @@ export function ExperienceSection() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="py-24 sm:py-32 bg-transparent text-white relative overflow-hidden border-t border-white/10"
+      className="py-24 sm:py-32 bg-transparent text-[#14161F] dark:text-white relative overflow-hidden border-t border-[#14161F]/10 dark:border-white/10"
       aria-label="Experience and Career Milestones Timeline"
     >
       {/* Background Volumetric Glow */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#FF7018]/[0.03] blur-[140px] pointer-events-none" />
 
       <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header with Generous Separation to Prevent Any Card Overlap */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 sm:mb-24 lg:mb-28 gap-6">
-          <div>
-            <div className="section-tag text-[#FF7018] mb-2 font-mono flex items-center gap-2 text-xs">
-              <span className="w-2 h-2 rounded-full bg-[#FF7018] animate-pulse" />
-              <span>{"// 02. CURVED JOURNEY // TRAJECTORY"}</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white font-serif">
-              Experience &amp; Milestones
-            </h2>
-            <p className="mt-2.5 text-sm sm:text-base text-[#B5B5BE] max-w-2xl leading-relaxed">
-              A continuous trajectory charting academic foundations, systems development, competitive hackathons, and forward professional horizons.
-            </p>
+        {/* Section Header */}
+        <div className="mb-20 sm:mb-24 lg:mb-28">
+          <div className="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#EA580C] dark:text-[#FF7018]">
+            <span>02</span>
+            <span className="h-px w-8 bg-[#FF7018]/70" />
+            <span>Trajectory</span>
           </div>
-
-          {/* Quick Guide Telemetry Pill */}
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#15161D] border border-white/10 text-xs font-mono text-[#B5B5BE] w-fit select-none">
-            <Compass className="w-3.5 h-3.5 text-[#FF7018] flex-shrink-0" />
-            <span>Interactive Scroll Timeline &bull; Select Nodes</span>
-          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#14161F] dark:text-white font-serif">
+            Experience &amp; Milestones
+          </h2>
+          <p className="mt-3 text-sm sm:text-base text-[#474B59] dark:text-[#B5B5BE] max-w-2xl leading-relaxed">
+            A continuous trajectory charting academic foundations, systems development, competitive hackathons, and forward professional horizons.
+          </p>
         </div>
 
         {/* ================================================================= */}
@@ -143,19 +138,19 @@ export function ExperienceSection() {
             <path
               d={desktopSvgPath}
               fill="none"
-              stroke="rgba(255, 255, 255, 0.12)"
+              stroke={isDark ? "rgba(255, 255, 255, 0.12)" : "rgba(20, 22, 31, 0.16)"}
               strokeWidth="2"
               strokeLinecap="round"
             />
 
-            {/* Progressively Drawn Glowing White S-Curve */}
+            {/* Progressively Drawn Glowing S-Curve */}
             <motion.path
               d={desktopSvgPath}
               fill="none"
-              stroke="#ffffff"
+              stroke={isDark ? "#ffffff" : "#14161F"}
               strokeWidth="2.5"
               strokeLinecap="round"
-              filter="url(#curve-glow)"
+              filter={isDark ? "url(#curve-glow)" : undefined}
               style={{
                 pathLength: activeProgress,
               }}
@@ -269,7 +264,7 @@ export function ExperienceSection() {
                 <path
                   d={mobileSvgPath}
                   fill="none"
-                  stroke="rgba(255, 255, 255, 0.12)"
+                  stroke={isDark ? "rgba(255, 255, 255, 0.12)" : "rgba(20, 22, 31, 0.16)"}
                   strokeWidth="2"
                   strokeLinecap="round"
                 />
@@ -278,10 +273,10 @@ export function ExperienceSection() {
                 <motion.path
                   d={mobileSvgPath}
                   fill="none"
-                  stroke="#ffffff"
+                  stroke={isDark ? "#ffffff" : "#14161F"}
                   strokeWidth="2.5"
                   strokeLinecap="round"
-                  filter="url(#curve-glow)"
+                  filter={isDark ? "url(#curve-glow)" : undefined}
                   style={{
                     pathLength: activeProgress,
                   }}
@@ -379,14 +374,14 @@ export function ExperienceSection() {
           </div>
         </div>
 
-        {/* Section Footer Ledger */}
-        <div className="mt-16 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-stone-400">
+        {/* Section Footer */}
+        <div className="mt-16 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#777984]">
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-white" />
-            <span>CONTINUOUS LEARNING CHRONOLOGY &bull; 2024 &rarr; 2027</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF7018]" />
+            <span>2024 &mdash; 2027</span>
           </div>
-          <div className="text-[11px] text-stone-400">
-            <span>DISCIPLINE: COMPUTER SCIENCE ENGINEERING (AIML)</span>
+          <div className="text-[11px]">
+            <span>Computer Science &amp; Engineering (AIML)</span>
           </div>
         </div>
       </div>
@@ -567,8 +562,8 @@ function DesktopMilestoneCard({
         <span
           className={`font-mono text-3xl lg:text-4xl font-extrabold tracking-wider transition-colors duration-200 ${
             isHovered
-              ? "text-white drop-shadow-[0_0_12px_rgba(255,255,255,0.7)]"
-              : "text-stone-200"
+              ? "text-[#EA580C] dark:text-white dark:drop-shadow-[0_0_12px_rgba(255,255,255,0.7)]"
+              : "text-[#14161F] dark:text-stone-200"
           }`}
         >
           {milestone.year}
@@ -577,10 +572,10 @@ function DesktopMilestoneCard({
         <span
           className={`text-[9px] lg:text-[10px] font-mono tracking-widest uppercase px-2 py-0.5 rounded transition-all duration-200 ${
             milestone.isUpcoming
-              ? "border border-amber-400/50 text-amber-300 bg-amber-400/10 font-bold shadow-[0_0_10px_rgba(245,158,11,0.2)]"
+              ? "border border-[#FF7018]/50 text-[#EA580C] dark:text-amber-300 bg-[#FF7018]/10 font-bold"
               : isHovered
-              ? "border border-white/40 text-white bg-white/10"
-              : "border border-white/20 text-stone-400 bg-white/5"
+              ? "border border-[#14161F]/40 dark:border-white/40 text-[#14161F] dark:text-white bg-[#14161F]/10 dark:bg-white/10"
+              : "border border-[#14161F]/15 dark:border-white/20 text-[#474B59] dark:text-stone-400 bg-[#FFFDF9]/80 dark:bg-white/5"
           }`}
         >
           {milestone.badge}
@@ -590,14 +585,14 @@ function DesktopMilestoneCard({
       {/* Headline Title */}
       <h3
         className={`text-sm lg:text-[15px] font-bold tracking-tight leading-snug mb-1.5 transition-colors duration-200 font-sans ${
-          isHovered ? "text-white drop-shadow-sm" : "text-stone-100"
+          isHovered ? "text-[#EA580C] dark:text-white dark:drop-shadow-sm" : "text-[#14161F] dark:text-stone-100"
         }`}
       >
         {milestone.title}
       </h3>
 
       {/* Description Body */}
-      <p className="text-xs text-stone-400 leading-relaxed font-sans font-normal">
+      <p className="text-xs text-[#474B59] dark:text-stone-400 leading-relaxed font-sans font-normal">
         {milestone.description}
       </p>
 
@@ -616,8 +611,8 @@ function DesktopMilestoneCard({
             key={idx}
             className={`px-2 py-0.5 rounded text-[10px] font-mono tracking-wide transition-all duration-200 ${
               isHovered
-                ? "bg-white/15 border border-white/30 text-white shadow-xs"
-                : "bg-white/5 border border-white/10 text-stone-400"
+                ? "bg-[#14161F]/10 dark:bg-white/15 border border-[#14161F]/25 dark:border-white/30 text-[#14161F] dark:text-white shadow-xs"
+                : "bg-[#FFFDF9]/80 dark:bg-white/5 border border-[#14161F]/12 dark:border-white/10 text-[#474B59] dark:text-stone-400"
             }`}
           >
             {highlight}
