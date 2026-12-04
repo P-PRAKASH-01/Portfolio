@@ -470,10 +470,19 @@ export function MobileBookCarousel({
       // Ignore
     }
 
+    // Clear moved flag slightly after pointer release so child onClick can read it reliably
+    const wasMoved = g.moved;
+    window.setTimeout(() => {
+      if (gestureRef.current === g) {
+        g.moved = false;
+      }
+    }, 50);
+
     if (g.lockedAxis !== "x") {
       setIsDragging(false);
       return;
     }
+    void wasMoved;
 
     const totalDx = e.clientX - g.startX;
     // Project final delta incorporating swipe momentum
@@ -545,19 +554,36 @@ export function MobileBookCarousel({
         </span>
       </div>
 
-      {/* 3D Curved Arc Wheel Stage */}
-      <div
-        ref={stageRef}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={finishGesture}
-        onPointerCancel={finishGesture}
-        className="relative h-[335px] sm:h-[385px] w-full overflow-hidden touch-pan-y cursor-grab active:cursor-grabbing"
-        style={{
-          perspective: "1300px",
-          perspectiveOrigin: "50% 45%",
-        }}
-      >
+          {/* 3D Curved Arc Wheel Stage */}
+          <div
+            ref={stageRef}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={finishGesture}
+            onPointerCancel={finishGesture}
+            className="relative h-[335px] sm:h-[385px] w-full overflow-hidden touch-pan-y cursor-grab active:cursor-grabbing"
+            style={{
+              perspective: "1300px",
+              perspectiveOrigin: "50% 45%",
+            }}
+          >
+            {/* Left & Right Side-Book Tap Zones (guarantees reliable 1-tap rotation on mobile) */}
+            {books.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => stepTo(-1)}
+                  aria-label="Bring previous volume to center"
+                  className="absolute left-0 top-0 bottom-0 w-[24%] z-25 bg-transparent cursor-pointer focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => stepTo(1)}
+                  aria-label="Bring next volume to center"
+                  className="absolute right-0 top-0 bottom-0 w-[24%] z-25 bg-transparent cursor-pointer focus:outline-none"
+                />
+              </>
+            )}
         {/* Subtle Curved Arc Horizon Guide */}
         <div
           aria-hidden="true"

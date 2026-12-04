@@ -78,7 +78,7 @@ export function Navbar() {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-6" aria-label="Main Navigation">
+          <nav className="hidden lg:flex items-center gap-6" aria-label="Main Navigation">
             <div className="flex items-center gap-1 text-xs font-medium">
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.href.replace("#", "");
@@ -131,8 +131,8 @@ export function Navbar() {
             </a>
           </nav>
 
-          {/* Mobile Actions */}
-          <div className="flex md:hidden items-center gap-2">
+          {/* Mobile & Tablet Actions */}
+          <div className="flex lg:hidden items-center gap-2">
             <button
               onClick={toggleTheme}
               className="w-9 h-9 rounded-md border border-slate-200 dark:border-white/10 bg-white dark:bg-[#12141D] flex items-center justify-center text-slate-600 dark:text-slate-400"
@@ -156,9 +156,9 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile & Tablet Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-[#14161F]/10 dark:border-white/10 bg-[#F6F2EA] dark:bg-[#090A10] px-4 pt-3 pb-6 shadow-2xl animate-fade-in">
+        <div className="lg:hidden border-t border-[#14161F]/10 dark:border-white/10 bg-[#F6F2EA] dark:bg-[#090A10] px-4 pt-3 pb-6 shadow-2xl animate-fade-in">
           <nav className="flex flex-col space-y-1 font-mono text-sm" aria-label="Mobile Navigation">
             {NAV_ITEMS.map((item) => (
               <a
