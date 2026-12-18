@@ -17,7 +17,7 @@ export function Footer() {
           <span className="w-1.5 h-1.5 rounded-full bg-[#FF7018]" />
           <span className="font-serif italic text-sm text-[#14161F] dark:text-white">Prakash P.</span>
           <span className="text-[#14161F]/20 dark:text-white/20">&mdash;</span>
-          <span className="text-xs text-[#6B7080] dark:text-[#777984]">Design &amp; Engineering</span>
+          <span className="text-xs text-[#6B7080] dark:text-[#777984]">Full Stack Developer &amp; AIML</span>
         </div>
 
         <div className="flex items-center gap-5 text-xs">

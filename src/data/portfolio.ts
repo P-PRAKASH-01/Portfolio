@@ -3,7 +3,7 @@ import { PROJECT_BOOKS } from "./projectBooks";
 
 export const PERSONAL_INFO = {
   name: "Prakash P",
-  role: "Software Engineer & AIML Student",
+  role: "Full Stack Developer & AIML",
   location: "TamilNadu, India",
   education: "KPRIET (2024 – 2028)",
   focus:

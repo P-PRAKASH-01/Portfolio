@@ -7,11 +7,12 @@ import { useTheme } from "./ThemeProvider";
 
 const NAV_ITEMS = [
   { num: "01", label: "Overview", href: "#home" },
-  { num: "02", label: "Experience", href: "#experience" },
-  { num: "03", label: "Credentials", href: "#certificates" },
-  { num: "04", label: "Work", href: "#projects" },
-  { num: "05", label: "Capabilities", href: "#skills" },
-  { num: "06", label: "Contact", href: "#contact" },
+  { num: "02", label: "About", href: "#about" },
+  { num: "03", label: "Work", href: "#projects" },
+  { num: "04", label: "Experience", href: "#experience" },
+  { num: "05", label: "Credentials", href: "#certificates" },
+  { num: "06", label: "Capabilities", href: "#skills" },
+  { num: "07", label: "Contact", href: "#contact" },
 ];
 
 export function Navbar() {
@@ -72,7 +73,7 @@ export function Navbar() {
                 Prakash P.
               </span>
               <span className="text-[10px] font-mono tracking-[0.14em] text-[#6B7080] dark:text-[#777984] uppercase">
-                UI/UX &bull; AIML
+                Full Stack &amp; AIML
               </span>
             </div>
           </a>

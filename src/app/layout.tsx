@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { GlobalBackground } from "@/components/GlobalBackground";
+import { MinecraftBirdBot } from "@/components/MinecraftBirdBot";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://prakash--portfolio.vercel.app"),
-  title: "Prakash | Creative Developer & AIML Student",
+  title: "Prakash P | Full Stack Developer & AIML",
   description:
-    "Portfolio of Prakash - CSE (AIML) Student specializing in Web Development, ML models, and interactive web tools.",
+    "Portfolio of Prakash P - Full Stack Developer & AIML undergraduate specializing in web applications, ML models, and interactive developer tools.",
   openGraph: {
-    title: "Prakash | Creative Developer & AIML Student",
+    title: "Prakash P | Full Stack Developer & AIML",
     description:
-      "Portfolio of Prakash - CSE (AIML) Student specializing in Web Development, ML models, and interactive web tools.",
+      "Portfolio of Prakash P - Full Stack Developer & AIML undergraduate specializing in web applications, ML models, and interactive developer tools.",
     images: [{ url: "/Profile.jpeg" }],
     type: "website",
   },
@@ -42,6 +43,7 @@ export default function RootLayout({
         <ThemeProvider>
           <GlobalBackground />
           <div className="relative z-10">{children}</div>
+          <MinecraftBirdBot />
         </ThemeProvider>
       </body>
     </html>
