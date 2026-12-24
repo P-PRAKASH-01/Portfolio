@@ -327,7 +327,7 @@ export function HeroSection() {
         className="mt-10 sm:mt-0 sm:absolute sm:bottom-7 sm:left-1/2 sm:-translate-x-1/2 flex justify-center z-10"
       >
         <a
-          href="#about"
+          href="#projects"
           aria-label="Scroll to next section"
           className="group inline-flex flex-col items-center gap-2 text-[#6B7080] dark:text-[#777984] hover:text-[#EA580C] dark:hover:text-[#FF7018] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7018] rounded-md px-3 py-1.5"
         >

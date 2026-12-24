@@ -1,8 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
-import { AboutSection } from "@/components/AboutSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
-import { ExperienceSection } from "@/components/ExperienceSection";
+import { EngineeringEvolutionSection } from "@/components/evolution/EngineeringEvolutionSection";
 import { CertificatesSection } from "@/components/CertificatesSection";
 import { SkillsSection } from "@/components/SkillsSection";
 import { ContactSection } from "@/components/ContactSection";
@@ -13,9 +12,8 @@ export default function Home() {
     <main className="min-h-screen">
       <Navbar />
       <HeroSection />
-      <AboutSection />
       <ProjectsSection />
-      <ExperienceSection />
+      <EngineeringEvolutionSection />
       <CertificatesSection />
       <SkillsSection />
       <ContactSection />

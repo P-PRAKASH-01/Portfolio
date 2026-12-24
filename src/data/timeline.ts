@@ -4,15 +4,15 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
   {
     id: "milestone-2024",
     year: "2024",
-    phase: "PHASE 01",
-    badge: "THE BEGINNING · KPRIET",
-    title: "B.Tech CSE (AIML) & Core Foundations",
+    phase: "STAGE 01 · FOUNDATIONS",
+    badge: "ENGINEERING & HARDWARE ROOTS",
+    title: "Core Engineering, Electrical & CS Foundations",
     description:
-      "Joined KPR Institute of Engineering and Technology (KPRIET), pursuing B.Tech in Computer Science and Engineering (AI & ML). Started building a strong foundation in programming, CS fundamentals, and AI technologies.",
+      "Joined KPR Institute of Engineering and Technology (KPRIET) for B.Tech in CSE (AI & ML), building fundamentals in programming, digital logic, electrical/hardware concepts, and core computer science.",
     highlights: [
       "KPRIET · 2024 – 2028",
-      "Programming & CS Core",
-      "AI & ML Foundations",
+      "Programming & Digital Logic",
+      "Electrical & Hardware Basics",
     ],
     position: {
       quadrant: "upper-left",
@@ -22,11 +22,11 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
   {
     id: "milestone-2025",
     year: "2025",
-    phase: "PHASE 02",
-    badge: "LEARNING BY BUILDING",
-    title: "CollabSpace Android & UI/UX Craft",
+    phase: "STAGE 02 · SOFTWARE ENGINEERING",
+    badge: "ARCHITECTURE & MOBILE",
+    title: "CollabSpace Android & Software Craft",
     description:
-      "Started developing CollabSpace, a peer-to-peer networking Android application. Explored Java, Kotlin, Android development, application architecture, and UI/UX design.",
+      "Engineered CollabSpace, a peer-to-peer networking Android application. Focused on Java, Kotlin, object-oriented architecture, state management, and structured UI/UX design.",
     highlights: [
       "CollabSpace Android App",
       "Java & Kotlin",
@@ -40,15 +40,15 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
   {
     id: "milestone-2026",
     year: "2026",
-    phase: "PHASE 03",
-    badge: "REAL-WORLD SOLUTIONS",
-    title: "Internship, Freelance & AI Systems",
+    phase: "STAGE 03 · FULL-STACK DEVELOPMENT",
+    badge: "PRODUCTION WEB SYSTEMS",
+    title: "Internship, Freelance & Full-Stack Delivery",
     description:
-      "Completed an internship and shipped Engine Twin (UAV health monitoring), PrepHub (AI career prep), Sri Sai Garments (freelance full-stack), and EV Battery Management research—plus CODIENYCH 1.0, SDG NGP AI Innovate, GitHub Foundations, and NPTEL.",
+      "Completed an internship and shipped production web applications including Sri Sai Garments (freelance storefront with Supabase & RLS), PrepHub, and Weather Comfort Tracker.",
     highlights: [
-      "Internship & Sri Sai Garments",
-      "Engine Twin & PrepHub",
-      "EV Battery Research & Hackathons",
+      "Internship & Freelance",
+      "React, Next.js & Supabase",
+      "PrepHub & Sri Sai Garments",
     ],
     position: {
       quadrant: "lower-right",
@@ -57,16 +57,16 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
   },
   {
     id: "milestone-2027",
-    year: "2027",
-    phase: "PHASE 04",
-    badge: "ENGINEERING FORWARD",
-    title: "Software Engineer & AI-Integrated Apps",
+    year: "2026–27",
+    phase: "STAGE 04 · AI & INTELLIGENT SYSTEMS",
+    badge: "DIGITAL TWINS & ML",
+    title: "Intelligent Systems, Digital Twins & Scale",
     description:
-      "Focused on becoming a Software Engineer specializing in AI-integrated full-stack applications—prioritizing Java, DSA, system design, backend engineering, and LLM integration for internships and 2028 placements.",
+      "Developing AI-integrated systems including Engine Twin (aero-piston UAV digital-twin research), EV Battery Management research, and Farmer Pest Detection—while advancing Java, DSA, system design, and LLM workflows.",
     highlights: [
-      "Java, DSA & System Design",
-      "Backend & AI/LLM Integration",
-      "2028 Placements Ready",
+      "Engine Twin & EV BMS Research",
+      "ML Inference & Hackathons",
+      "System Design & LLM Apps",
     ],
     isUpcoming: true,
     position: {

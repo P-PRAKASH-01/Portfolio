@@ -7,12 +7,11 @@ import { useTheme } from "./ThemeProvider";
 
 const NAV_ITEMS = [
   { num: "01", label: "Overview", href: "#home" },
-  { num: "02", label: "About", href: "#about" },
-  { num: "03", label: "Work", href: "#projects" },
-  { num: "04", label: "Experience", href: "#experience" },
-  { num: "05", label: "Credentials", href: "#certificates" },
-  { num: "06", label: "Capabilities", href: "#skills" },
-  { num: "07", label: "Contact", href: "#contact" },
+  { num: "02", label: "Work", href: "#projects" },
+  { num: "03", label: "Evolution", href: "#experience" },
+  { num: "04", label: "Credentials", href: "#certificates" },
+  { num: "05", label: "Capabilities", href: "#skills" },
+  { num: "06", label: "Contact", href: "#contact" },
 ];
 
 export function Navbar() {
