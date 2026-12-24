@@ -22,7 +22,7 @@ export function EngineeringEvolutionSection() {
 
   const { scrollYProgress } = useScroll({
     target: trackRef,
-    offset: ["start 70%", "end 70%"],
+    offset: ["start 65%", "end 65%"],
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
@@ -31,9 +31,8 @@ export function EngineeringEvolutionSection() {
     restDelta: 0.001,
   });
 
-  // Update discrete stage index only when crossing stage boundaries
+  // Always synchronize activeStage on scroll, regardless of reduced-motion preference
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (shouldReduceMotion) return;
     const count = TIMELINE_MILESTONES.length;
     const nextStage = Math.min(
       count - 1,
@@ -74,61 +73,55 @@ export function EngineeringEvolutionSection() {
           ref={trackRef}
           className="hidden lg:grid lg:grid-cols-12 gap-12 items-start relative"
         >
-          {/* Left Column: Scroll-Synced Milestone Stages (5 cols) */}
-          <div className="lg:col-span-5 space-y-6">
+          {/* Left Column: Semantic Milestone Selection Buttons (5 cols) */}
+          <div className="lg:col-span-5 space-y-6" role="list" aria-label="Engineering evolution milestones">
             {TIMELINE_MILESTONES.map((milestone, idx) => {
               const isActive = activeStage === idx;
               const StageIcon = STAGE_ICONS[idx] ?? Cpu;
 
               return (
-                <article
-                  key={milestone.id}
-                  tabIndex={0}
-                  role="button"
-                  aria-pressed={isActive}
-                  aria-label={`${milestone.phase}: ${milestone.title}`}
-                  onClick={() => setActiveStage(idx)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setActiveStage(idx);
-                    }
-                  }}
-                  className={`cursor-pointer rounded-2xl p-6 border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7018] ${
-                    isActive
-                      ? "bg-[#FFFDF9]/95 dark:bg-[#15161D]/95 border-[#FF7018]/60 shadow-technical-elevated"
-                      : "bg-[#FFFDF9]/65 dark:bg-[#101116]/70 border-[#14161F]/10 dark:border-white/10 opacity-75 hover:opacity-100"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-3 mb-3">
-                    <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#EA580C] dark:text-[#FF7018]">
-                      <StageIcon className="w-3.5 h-3.5" aria-hidden="true" />
-                      {milestone.phase}
-                    </span>
-                    <span className="font-mono text-xs font-bold text-[#6B7080] dark:text-[#777984]">
-                      {milestone.year}
-                    </span>
-                  </div>
-
-                  <h3 className="font-serif text-xl font-semibold text-[#14161F] dark:text-white mb-2">
-                    {milestone.title}
-                  </h3>
-
-                  <p className="text-sm text-[#474B59] dark:text-[#B5B5BE] leading-relaxed mb-4">
-                    {milestone.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5">
-                    {milestone.highlights.map((item) => (
-                      <span
-                        key={item}
-                        className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#F3EFE6] dark:bg-[#101116] border border-[#14161F]/10 dark:border-white/10 text-[#474B59] dark:text-[#B5B5BE]"
-                      >
-                        {item}
+                <div key={milestone.id} role="listitem">
+                  <button
+                    type="button"
+                    aria-pressed={isActive}
+                    aria-label={`${milestone.phase}: ${milestone.title}`}
+                    onClick={() => setActiveStage(idx)}
+                    className={`w-full text-left cursor-pointer rounded-2xl p-6 border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7018] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F2EA] dark:focus-visible:ring-offset-[#090A10] ${
+                      isActive
+                        ? "bg-[#FFFDF9]/95 dark:bg-[#15161D]/95 border-[#FF7018]/60 shadow-technical-elevated"
+                        : "bg-[#FFFDF9]/65 dark:bg-[#101116]/70 border-[#14161F]/10 dark:border-white/10 opacity-80 hover:opacity-100"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-3 mb-3">
+                      <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#EA580C] dark:text-[#FF7018]">
+                        <StageIcon className="w-3.5 h-3.5" aria-hidden="true" />
+                        {milestone.phase}
                       </span>
-                    ))}
-                  </div>
-                </article>
+                      <span className="font-mono text-xs font-bold text-[#6B7080] dark:text-[#777984]">
+                        {milestone.year}
+                      </span>
+                    </div>
+
+                    <h3 className="font-serif text-xl font-semibold text-[#14161F] dark:text-white mb-2">
+                      {milestone.title}
+                    </h3>
+
+                    <p className="text-sm text-[#474B59] dark:text-[#B5B5BE] leading-relaxed mb-4">
+                      {milestone.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {milestone.highlights.map((item) => (
+                        <span
+                          key={item}
+                          className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#F3EFE6] dark:bg-[#101116] border border-[#14161F]/10 dark:border-white/10 text-[#474B59] dark:text-[#B5B5BE]"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </button>
+                </div>
               );
             })}
           </div>
@@ -176,7 +169,11 @@ export function EngineeringEvolutionSection() {
                     initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
-                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0 }
+                        : { duration: 0.3, ease: [0.22, 1, 0.36, 1] }
+                    }
                     className="w-full"
                   >
                     <EvolutionVisuals
@@ -189,14 +186,15 @@ export function EngineeringEvolutionSection() {
 
               {/* Stage Selector Pills */}
               <div className="mt-5 pt-4 border-t border-[#14161F]/10 dark:border-white/10 flex items-center justify-between gap-4">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2" role="group" aria-label="Select engineering stage">
                   {TIMELINE_MILESTONES.map((m, idx) => (
                     <button
                       key={m.id}
                       type="button"
                       onClick={() => setActiveStage(idx)}
+                      aria-pressed={activeStage === idx}
                       aria-label={`Inspect ${m.phase}`}
-                      className={`px-3 py-1 rounded-md font-mono text-[11px] transition-colors cursor-pointer ${
+                      className={`px-3 py-1 rounded-md font-mono text-[11px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7018] ${
                         activeStage === idx
                           ? "bg-[#FF7018] text-white font-semibold"
                           : "bg-[#F3EFE6] dark:bg-[#101116] text-[#474B59] dark:text-[#B5B5BE] hover:text-[#14161F] dark:hover:text-white"
@@ -227,7 +225,11 @@ export function EngineeringEvolutionSection() {
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                transition={
+                  shouldReduceMotion
+                    ? { duration: 0 }
+                    : { duration: 0.5, ease: [0.22, 1, 0.36, 1] }
+                }
                 className="rounded-2xl border border-[#14161F]/12 dark:border-white/10 bg-[#FFFDF9]/95 dark:bg-[#15161D]/95 backdrop-blur-md p-5 sm:p-6 shadow-technical"
               >
                 <div className="flex items-center justify-between gap-3 mb-3">

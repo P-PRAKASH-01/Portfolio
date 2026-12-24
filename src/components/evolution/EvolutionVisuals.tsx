@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useId } from "react";
 import { motion } from "motion/react";
 
 interface EvolutionVisualsProps {
@@ -28,6 +28,9 @@ export function EvolutionVisuals({
 }
 
 function FoundationsSchematic({ shouldReduceMotion }: { shouldReduceMotion: boolean }) {
+  const rawId = useId();
+  const patternId = `grid-${rawId.replace(/:/g, "")}`;
+
   return (
     <svg
       viewBox="0 0 420 260"
@@ -36,7 +39,7 @@ function FoundationsSchematic({ shouldReduceMotion }: { shouldReduceMotion: bool
       aria-label="Electrical and core engineering signal schematic"
     >
       <defs>
-        <pattern id="grid-01" width="24" height="24" patternUnits="userSpaceOnUse">
+        <pattern id={patternId} width="24" height="24" patternUnits="userSpaceOnUse">
           <path
             d="M 24 0 L 0 0 0 24"
             fill="none"
@@ -46,7 +49,7 @@ function FoundationsSchematic({ shouldReduceMotion }: { shouldReduceMotion: bool
           />
         </pattern>
       </defs>
-      <rect width="420" height="260" rx="10" fill="url(#grid-01)" />
+      <rect width="420" height="260" rx="10" fill={`url(#${patternId})`} />
 
       {/* Circuit Bus Lines */}
       <path
