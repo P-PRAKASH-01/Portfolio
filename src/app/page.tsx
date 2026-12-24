@@ -6,7 +6,6 @@ import { EngineeringEvolutionSection } from "@/components/evolution/EngineeringE
 import { CertificatesSection } from "@/components/CertificatesSection";
 import { SkillsSection } from "@/components/SkillsSection";
 import { ContactSection } from "@/components/ContactSection";
-import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -19,7 +18,6 @@ export default function Home() {
       <CertificatesSection />
       <SkillsSection />
       <ContactSection />
-      <Footer />
     </main>
   );
 }
