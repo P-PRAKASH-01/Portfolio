@@ -8,7 +8,7 @@ import { ProjectBook } from "@/types";
 import { DesktopBookCarousel } from "./DesktopBookCarousel";
 import { MobileBookCarousel } from "./MobileBookCarousel";
 import { MagazineReader } from "./MagazineReader";
-import { CinematicProjectShowcase } from "./CinematicProjectShowcase";
+import { ProjectStageShowcase } from "../showcase/ProjectStageShowcase";
 
 type BookshelfStage = "BROWSING" | "READING";
 
@@ -82,7 +82,7 @@ export function BookshelfView() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="py-24 border-t border-[#14161F]/10 dark:border-white/10 bg-transparent text-[#14161F] dark:text-white relative overflow-hidden"
+      className="py-24 border-t border-[#14161F]/10 dark:border-white/10 bg-transparent text-[#14161F] dark:text-white relative overflow-x-clip"
       style={{
         backgroundImage:
           "radial-gradient(ellipse at 50% 16%, rgba(255,112,24,0.08) 0%, transparent 48%)",
@@ -96,7 +96,7 @@ export function BookshelfView() {
         <div className="mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
             <div className="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#EA580C] dark:text-[#FF7018]">
-              <span>04</span>
+              <span>02</span>
               <span className="h-px w-8 bg-[#FF7018]/70" />
               <span>Selected Work</span>
             </div>
@@ -117,7 +117,7 @@ export function BookshelfView() {
           </div>
         </div>
 
-        <CinematicProjectShowcase books={PROJECT_BOOKS} onOpen={handleExtractBook} />
+        <ProjectStageShowcase books={PROJECT_BOOKS} onOpen={handleExtractBook} />
 
         <div className="mt-24 border-t border-[#14161F]/10 dark:border-white/10 pt-12 sm:mt-32 sm:pt-16">
           <div className="mb-8">

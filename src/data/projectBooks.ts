@@ -1440,4 +1440,27 @@ for (const book of PROJECT_BOOKS) {
 const engineTwin = PROJECT_BOOKS.find((book) => book.id === "engine-twin");
 if (engineTwin) engineTwin.github = "https://github.com/P-PRAKASH-01/Engine_Twin";
 const garments = PROJECT_BOOKS.find((book) => book.id === "garments-ecommerce");
-if (garments) garments.github = "https://github.com/P-PRAKASH-01/Sri-Sai-Garments";
+if (garments) {
+  garments.github = "https://github.com/P-PRAKASH-01/Sri-Sai-Garments";
+  garments.live = "https://sri-sai-garments.vercel.app";
+}
+
+// Order featured showcase projects consistently with Chapter 03 narrative
+const FEATURED_ORDER = [
+  "engine-twin",
+  "farmer-pest",
+  "prephub",
+  "garments-ecommerce",
+  "weather-comfort",
+  "cafe-shop",
+];
+
+PROJECT_BOOKS.sort((a, b) => {
+  const idxA = FEATURED_ORDER.indexOf(a.id);
+  const idxB = FEATURED_ORDER.indexOf(b.id);
+  return (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
+});
+
+PROJECT_BOOKS.forEach((book, index) => {
+  book.volumeNumber = `VOL. ${String(index + 1).padStart(2, "0")}`;
+});
