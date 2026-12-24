@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/Navbar";
+import { ChapterProgressNav } from "@/components/ChapterProgressNav";
 import { HeroSection } from "@/components/HeroSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { EngineeringEvolutionSection } from "@/components/evolution/EngineeringEvolutionSection";
@@ -11,6 +12,7 @@ export default function Home() {
   return (
     <main className="min-h-screen">
       <Navbar />
+      <ChapterProgressNav />
       <HeroSection />
       <ProjectsSection />
       <EngineeringEvolutionSection />

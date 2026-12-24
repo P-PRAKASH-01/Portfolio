@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { Sun, Moon, Menu, X, ArrowUpRight } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 
@@ -16,27 +16,40 @@ const NAV_ITEMS = [
 
 export function Navbar() {
   const { theme, toggleTheme } = useTheme();
+  const shouldReduceMotion = Boolean(useReducedMotion());
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
 
+  const { scrollYProgress } = useScroll();
+  const smoothScrollProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
   useEffect(() => {
-    const handleScroll = () => {
-      const sections = document.querySelectorAll<HTMLElement>("section[id]");
-      const scrollPosition = window.scrollY + 140;
+    const sections = NAV_ITEMS.map((item) =>
+      document.getElementById(item.href.replace("#", ""))
+    ).filter(Boolean) as HTMLElement[];
 
-      sections.forEach((section) => {
-        const top = section.offsetTop;
-        const height = section.offsetHeight;
-        const id = section.getAttribute("id") || "";
+    if (sections.length === 0) return;
 
-        if (scrollPosition >= top && scrollPosition < top + height) {
-          setActiveSection(id);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
         }
-      });
-    };
+      },
+      {
+        rootMargin: "-30% 0px -55% 0px",
+        threshold: 0.01,
+      }
+    );
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   // Close mobile menu on ESC
@@ -52,9 +65,13 @@ export function Navbar() {
 
   return (
     <motion.header
-      initial={{ y: -24, opacity: 0 }}
+      initial={shouldReduceMotion ? false : { y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      transition={
+        shouldReduceMotion
+          ? { duration: 0 }
+          : { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+      }
       className="fixed w-full z-50 top-0 fieldnote-nav transition-colors duration-200"
     >
       <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-8">
@@ -86,6 +103,7 @@ export function Navbar() {
                   <a
                     key={item.href}
                     href={item.href}
+                    aria-current={isActive ? "location" : undefined}
                     className={`relative px-3 py-1.5 rounded-md transition-colors duration-200 ${
                       isActive
                         ? "text-[#14161F] dark:text-white font-semibold"
@@ -94,8 +112,12 @@ export function Navbar() {
                   >
                     {isActive && (
                       <motion.span
-                        layoutId="nav-active-pill"
-                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                        layoutId={shouldReduceMotion ? undefined : "nav-active-pill"}
+                        transition={
+                          shouldReduceMotion
+                            ? { duration: 0 }
+                            : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }
+                        }
                         className="absolute inset-0 rounded-md bg-[#14161F]/[0.06] dark:bg-white/[0.07] border border-[#FF7018]/45 -z-10"
                       />
                     )}
@@ -127,7 +149,7 @@ export function Navbar() {
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#FF7018] hover:bg-[#EA5E08] text-white text-xs font-semibold tracking-wide transition-all shadow-[0_0_18px_rgba(255,112,24,0.28)] transform hover:scale-[1.02] active:scale-[0.98]"
             >
               <span>Let&apos;s Talk</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-white" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-white" aria-hidden="true" />
             </a>
           </nav>
 
@@ -156,9 +178,22 @@ export function Navbar() {
         </div>
       </div>
 
+      {/* Scroll Progress Hairline */}
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#14161F]/5 dark:bg-white/5"
+      >
+        <motion.div
+          className="h-full bg-[#FF7018] origin-left"
+          style={{
+            scaleX: shouldReduceMotion ? scrollYProgress : smoothScrollProgress,
+          }}
+        />
+      </div>
+
       {/* Mobile & Tablet Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-[#14161F]/10 dark:border-white/10 bg-[#F6F2EA] dark:bg-[#090A10] px-4 pt-3 pb-6 shadow-2xl animate-fade-in">
+        <div className="lg:hidden border-t border-[#14161F]/10 dark:border-white/10 bg-[#F6F2EA] dark:bg-[#090A10] px-4 pt-3 pb-6 shadow-2xl">
           <nav className="flex flex-col space-y-1 font-mono text-sm" aria-label="Mobile Navigation">
             {NAV_ITEMS.map((item) => (
               <a
@@ -177,7 +212,7 @@ export function Navbar() {
               className="mt-4 px-3 py-3 rounded-md bg-[#FF7018] hover:bg-[#EA5E08] text-white text-xs font-semibold text-center flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(255,112,24,0.35)]"
             >
               <span>Let&apos;s Talk</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </nav>
         </div>
