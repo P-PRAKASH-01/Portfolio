@@ -9,7 +9,6 @@ interface ProjectVisualStageProps {
   book: ProjectBook;
   index: number;
   isActive: boolean;
-  onOpen: (book: ProjectBook) => void;
 }
 
 const STAGE_META: Record<
@@ -81,7 +80,6 @@ export function ProjectVisualStage({
   book,
   index,
   isActive,
-  onOpen,
 }: ProjectVisualStageProps) {
   const image = book.specimen?.image || book.image;
   const meta = STAGE_META[book.id] ?? {
@@ -116,13 +114,8 @@ export function ProjectVisualStage({
         </span>
       </div>
 
-      {/* Specimen Preview Frame */}
-      <button
-        type="button"
-        onClick={() => onOpen(book)}
-        aria-label={`Open ${book.name} case study magazine`}
-        className="relative block w-full aspect-[16/10] overflow-hidden bg-[#101116] text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FF7018]"
-      >
+      {/* Specimen Preview Frame (Static display, book reading lives in Engineering Volumes) */}
+      <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#101116]">
         <Image
           src={image}
           alt={book.specimen?.artifactTitle || `${book.name} preview`}
@@ -132,7 +125,7 @@ export function ProjectVisualStage({
           className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090A10]/80 via-[#090A10]/15 to-transparent" />
-        <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-4">
+        <div className="pointer-events-none absolute inset-x-4 bottom-4 flex items-end justify-between gap-4">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#FF7018]">
               {book.category}
@@ -141,11 +134,8 @@ export function ProjectVisualStage({
               {book.name}
             </p>
           </div>
-          <span className="px-2.5 py-1 rounded-md bg-black/55 border border-white/20 font-mono text-[10px] text-white/90 backdrop-blur-sm">
-            Inspect Volume &rarr;
-          </span>
         </div>
-      </button>
+      </div>
 
       {/* Custom Technical Architecture Flow Strip */}
       <div className="p-4 bg-[#FFFDF9]/90 dark:bg-[#101116]/90 border-t border-[#14161F]/10 dark:border-white/10">

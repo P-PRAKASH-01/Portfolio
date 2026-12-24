@@ -11,6 +11,18 @@ interface ProjectStageShowcaseProps {
   onOpen: (book: ProjectBook) => void;
 }
 
+function getArchitectureFlow(book: ProjectBook) {
+  const steps = book.pages?.[2]?.content?.architectureSteps;
+  if (steps && steps.length > 0) {
+    return steps.map((s) => ({
+      step: s.step,
+      detail: s.detail,
+      tag: s.tag,
+    }));
+  }
+  return [{ step: "Architecture", detail: book.summary.architecture, tag: "FLOW" }];
+}
+
 export function ProjectStageShowcase({
   books,
   onOpen,
@@ -59,12 +71,7 @@ export function ProjectStageShowcase({
   const activeBook = books[activeIndex] ?? books[0];
   if (!activeBook) return null;
 
-  const narrativeSteps = [
-    { label: "Problem", text: activeBook.summary.problem },
-    { label: "Architecture", text: activeBook.summary.architecture },
-    { label: "Implementation", text: activeBook.summary.implementation },
-    { label: "Results", text: activeBook.summary.outcomes },
-  ];
+  const activeFlow = getArchitectureFlow(activeBook);
 
   return (
     <div>
@@ -113,30 +120,59 @@ export function ProjectStageShowcase({
               {activeBook.tagline}
             </p>
 
-            {/* Problem -> Architecture -> Implementation -> Results */}
-            <dl className="mt-5 space-y-3 border-t border-[#14161F]/10 dark:border-white/10 pt-4">
-              {narrativeSteps.map((step) => (
-                <div key={step.label}>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#EA580C] dark:text-[#FF7018]">
-                    {step.label}
-                  </dt>
-                  <dd className="mt-0.5 text-xs leading-relaxed text-[#474B59] dark:text-[#B5B5BE]">
-                    {step.text}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            {/* Problem, Architecture Flow & Tech Stacks Used */}
+            <div className="mt-5 space-y-4 border-t border-[#14161F]/10 dark:border-white/10 pt-4">
+              {/* 1. Problem */}
+              <div>
+                <h4 className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#EA580C] dark:text-[#FF7018]">
+                  Problem
+                </h4>
+                <p className="mt-1 text-xs leading-relaxed text-[#474B59] dark:text-[#B5B5BE]">
+                  {activeBook.summary.problem}
+                </p>
+              </div>
 
-            {/* Tech Stack */}
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {activeBook.tech.map((tech) => (
-                <span
-                  key={tech}
-                  className="px-2.5 py-1 rounded-full border border-[#14161F]/12 dark:border-white/10 bg-[#F3EFE6]/80 dark:bg-white/[0.04] font-mono text-[10px] text-[#474B59] dark:text-white/80"
-                >
-                  {tech}
-                </span>
-              ))}
+              {/* 2. Architecture Flow */}
+              <div>
+                <h4 className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#EA580C] dark:text-[#FF7018]">
+                  Architecture Flow
+                </h4>
+                <ol className="mt-1.5 space-y-1.5">
+                  {activeFlow.map((item, i) => (
+                    <li
+                      key={`${item.step}-${i}`}
+                      className="flex items-start gap-2 text-xs leading-relaxed text-[#474B59] dark:text-[#B5B5BE]"
+                    >
+                      <span className="font-mono text-[10px] font-bold text-[#EA580C] dark:text-[#FF7018] mt-0.5 flex-shrink-0">
+                        0{i + 1}
+                      </span>
+                      <span>
+                        <strong className="font-semibold text-[#14161F] dark:text-white">
+                          {item.step}:
+                        </strong>{" "}
+                        {item.detail}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              {/* 3. Tech Stacks Used */}
+              <div>
+                <h4 className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#EA580C] dark:text-[#FF7018]">
+                  Tech Stacks Used
+                </h4>
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {activeBook.tech.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-1 rounded-full border border-[#14161F]/12 dark:border-white/10 bg-[#F3EFE6]/80 dark:bg-white/[0.04] font-mono text-[10px] text-[#474B59] dark:text-white/80"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
 
             {/* Action Row */}
@@ -187,7 +223,6 @@ export function ProjectStageShowcase({
                 book={book}
                 index={idx}
                 isActive={activeIndex === idx}
-                onOpen={onOpen}
               />
             </div>
           ))}
@@ -198,108 +233,124 @@ export function ProjectStageShowcase({
       {/* MOBILE & TABLET NON-PINNED SHOWCASE (< 1024px)                    */}
       {/* ================================================================= */}
       <div className="lg:hidden space-y-10">
-        {books.map((book, idx) => (
-          <motion.article
-            key={book.id}
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={
-              shouldReduceMotion
-                ? { duration: 0 }
-                : { duration: 0.5, ease: [0.22, 1, 0.36, 1] }
-            }
-            className="space-y-4"
-          >
-            <ProjectVisualStage
-              book={book}
-              index={idx}
-              isActive={true}
-              onOpen={onOpen}
-            />
+        {books.map((book, idx) => {
+          const flow = getArchitectureFlow(book);
 
-            <div className="rounded-2xl border border-[#14161F]/12 dark:border-white/10 bg-[#FFFDF9]/95 dark:bg-[#15161D]/95 p-5 space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#EA580C] dark:text-[#FF7018]">
-                  {book.volumeNumber} · {book.category}
-                </span>
-              </div>
-              <h3 className="font-serif text-2xl font-semibold text-[#14161F] dark:text-white">
-                {book.name}
-              </h3>
-              <p className="font-serif italic text-sm text-[#474B59] dark:text-[#B5B5BE]">
-                {book.tagline}
-              </p>
+          return (
+            <motion.article
+              key={book.id}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : { duration: 0.5, ease: [0.22, 1, 0.36, 1] }
+              }
+              className="space-y-4"
+            >
+              <ProjectVisualStage
+                book={book}
+                index={idx}
+                isActive={true}
+              />
 
-              <dl className="space-y-2.5 pt-2 border-t border-[#14161F]/10 dark:border-white/10">
+              <div className="rounded-2xl border border-[#14161F]/12 dark:border-white/10 bg-[#FFFDF9]/95 dark:bg-[#15161D]/95 p-5 space-y-4">
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#EA580C] dark:text-[#FF7018]">
-                    Problem
-                  </dt>
-                  <dd className="text-xs leading-relaxed text-[#474B59] dark:text-[#B5B5BE]">
-                    {book.summary.problem}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#EA580C] dark:text-[#FF7018]">
-                    Architecture
-                  </dt>
-                  <dd className="text-xs leading-relaxed text-[#474B59] dark:text-[#B5B5BE]">
-                    {book.summary.architecture}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#EA580C] dark:text-[#FF7018]">
-                    Results
-                  </dt>
-                  <dd className="text-xs leading-relaxed text-[#474B59] dark:text-[#B5B5BE]">
-                    {book.summary.outcomes}
-                  </dd>
-                </div>
-              </dl>
-
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {book.tech.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-1 rounded-full border border-[#14161F]/12 dark:border-white/10 bg-[#F3EFE6]/80 dark:bg-white/[0.04] font-mono text-[10px] text-[#474B59] dark:text-white/80"
-                  >
-                    {tech}
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#EA580C] dark:text-[#FF7018]">
+                    {book.volumeNumber} · {book.category}
                   </span>
-                ))}
-              </div>
+                  <h3 className="mt-1 font-serif text-2xl font-semibold text-[#14161F] dark:text-white">
+                    {book.name}
+                  </h3>
+                  <p className="font-serif italic text-sm text-[#474B59] dark:text-[#B5B5BE]">
+                    {book.tagline}
+                  </p>
+                </div>
 
-              <div className="pt-3 border-t border-[#14161F]/10 dark:border-white/10 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => onOpen(book)}
-                  className="inline-flex items-center gap-2 rounded-md bg-[#FF7018] hover:bg-[#EA5E08] px-4 py-2 font-mono text-xs font-bold text-white transition-colors cursor-pointer"
-                >
-                  <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-                  Open case study
-                </button>
-                {book.live && book.live !== "none" && (
+                <div className="space-y-3 pt-3 border-t border-[#14161F]/10 dark:border-white/10">
+                  <div>
+                    <h4 className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#EA580C] dark:text-[#FF7018]">
+                      Problem
+                    </h4>
+                    <p className="mt-0.5 text-xs leading-relaxed text-[#474B59] dark:text-[#B5B5BE]">
+                      {book.summary.problem}
+                    </p>
+                  </div>
+
+                  <div>
+                    <h4 className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#EA580C] dark:text-[#FF7018]">
+                      Architecture Flow
+                    </h4>
+                    <ol className="mt-1 space-y-1">
+                      {flow.map((item, i) => (
+                        <li
+                          key={`${item.step}-${i}`}
+                          className="flex items-start gap-2 text-xs leading-relaxed text-[#474B59] dark:text-[#B5B5BE]"
+                        >
+                          <span className="font-mono text-[10px] font-bold text-[#EA580C] dark:text-[#FF7018] mt-0.5 flex-shrink-0">
+                            0{i + 1}
+                          </span>
+                          <span>
+                            <strong className="font-semibold text-[#14161F] dark:text-white">
+                              {item.step}:
+                            </strong>{" "}
+                            {item.detail}
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+
+                  <div>
+                    <h4 className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#EA580C] dark:text-[#FF7018]">
+                      Tech Stacks Used
+                    </h4>
+                    <div className="mt-1.5 flex flex-wrap gap-1.5">
+                      {book.tech.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2.5 py-1 rounded-full border border-[#14161F]/12 dark:border-white/10 bg-[#F3EFE6]/80 dark:bg-white/[0.04] font-mono text-[10px] text-[#474B59] dark:text-white/80"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-[#14161F]/10 dark:border-white/10 flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => onOpen(book)}
+                    className="inline-flex items-center gap-2 rounded-md bg-[#FF7018] hover:bg-[#EA5E08] px-4 py-2 font-mono text-xs font-bold text-white transition-colors cursor-pointer"
+                  >
+                    <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                    Open case study
+                  </button>
+                  {book.live && book.live !== "none" && (
+                    <a
+                      href={book.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[#14161F] dark:text-white/80 hover:text-[#EA580C]"
+                    >
+                      Live <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  )}
                   <a
-                    href={book.live}
+                    href={book.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[#14161F] dark:text-white/80 hover:text-[#EA580C]"
                   >
-                    Live <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    GitHub <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
-                )}
-                <a
-                  href={book.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[#14161F] dark:text-white/80 hover:text-[#EA580C]"
-                >
-                  GitHub <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
+                </div>
               </div>
-            </div>
-          </motion.article>
-        ))}
+            </motion.article>
+          );
+        })}
       </div>
     </div>
   );
