@@ -77,7 +77,13 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
     const [currentPage, setCurrentPage] = useState<number>(0);
     const [isMobile, setIsMobile] = useState<boolean>(false);
     const [isReady, setIsReady] = useState<boolean>(false);
-    const [lightboxImage, setLightboxImage] = useState<string | null>(null);
+    const [lightboxImage, setLightboxImage] = useState<{
+      src: string;
+      title: string;
+      caption?: string;
+      gamut?: string;
+    } | null>(null);
+    const totalPages = book.useRichPages ? book.pages.length + 4 : 8;
     const [dimensions, setDimensions] = useState<{ width: number; height: number }>({
       width: 340,
       height: 520,
@@ -159,7 +165,7 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
     const handleFlip = (e: { data: number }) => {
       setCurrentPage(e.data);
       if (onPageChange) {
-        onPageChange(e.data, 8);
+        onPageChange(e.data, totalPages);
       }
     };
 
@@ -217,7 +223,7 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
         {/* Floating Right Page Pill Button (Desktop 1024px+) */}
         <button
           onClick={() => flipBookRef.current?.pageFlip()?.flipNext()}
-          disabled={currentPage >= 7}
+          disabled={currentPage >= totalPages - 1}
           className="hidden lg:flex absolute right-2 xl:right-4 z-40 flex-col items-center justify-center px-3 py-4 rounded-xl bg-white/95 hover:bg-white text-stone-700 hover:text-stone-950 disabled:opacity-20 disabled:cursor-not-allowed shadow-xl border border-stone-200/90 backdrop-blur-md font-mono text-[9px] font-bold tracking-widest cursor-pointer transition-all transform hover:scale-105 active:scale-95"
           title="Next page (or use Right Arrow key)"
         >
@@ -371,7 +377,12 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
-                      setLightboxImage(specimen.image);
+                      setLightboxImage({
+                        src: specimen.image,
+                        title: specimen.artifactTitle,
+                        caption: specimen.figureCaption,
+                        gamut: specimen.gamut,
+                      });
                     }}
                     className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-white/90 hover:bg-white text-stone-800 text-[9px] font-mono font-semibold border border-white/70 shadow-sm flex items-center gap-1 backdrop-blur-sm transition-all cursor-pointer"
                     title="Click to view full-resolution specimen"
@@ -545,11 +556,282 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
             </div>
           </Page>
 
-          {/* =================================================================== */}
-          {/* PAGE 4 (Index 3): FOLIO XX • SYSTEM BLUEPRINT (Left Page of Spread 2)*/}
-          {/* Strictly fixed height, overflow-hidden, no scrolling               */}
-          {/* =================================================================== */}
-          <Page density="soft" className="archival-paper archival-gutter-left border-r border-stone-300/80">
+          {book.useRichPages
+            ? book.pages.map((page, idx) => {
+                const isLeftPage = idx % 2 === 0;
+                const { content } = page;
+                const calloutStyles =
+                  content.callout?.tone === "warning"
+                    ? "bg-[#FEF6EC] border-[#C26A27] text-stone-800"
+                    : content.callout?.tone === "success"
+                      ? "bg-[#EBF4EE] border-emerald-600 text-stone-800"
+                      : "bg-[#EDF5F7] border-[#1B4D5C] text-stone-800";
+                const calloutLabelStyles =
+                  content.callout?.tone === "warning"
+                    ? "text-[#9A4E15]"
+                    : content.callout?.tone === "success"
+                      ? "text-emerald-800"
+                      : "text-[#1B4D5C]";
+
+                return (
+                  <Page
+                    key={`${book.id}-rich-${page.pageNumber}-${idx}`}
+                    density="soft"
+                    className={`archival-paper ${
+                      isLeftPage
+                        ? "archival-gutter-left border-r border-stone-300/80"
+                        : "archival-gutter-right border-l border-stone-300/80"
+                    }`}
+                  >
+                    <div className="w-full h-full p-4 sm:p-5 flex flex-col justify-between overflow-hidden">
+                      {/* Top Header */}
+                      <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-stone-200/90 font-mono text-[9px] shrink-0">
+                        <span className="px-2 py-0.5 rounded-full bg-[#1B4D5C] text-white text-[7.5px] font-bold uppercase tracking-wider">
+                          CH. {page.chapterNumber}
+                        </span>
+                        <span className="text-stone-500 font-semibold tracking-wider text-[8.5px] truncate max-w-[200px]">
+                          {content.subheading || page.chapterTitle}
+                        </span>
+                      </div>
+
+                      {/* Scroll-safe Interior Body */}
+                      <div className="flex-1 min-h-0 space-y-2 overflow-y-auto pr-0.5">
+                        {content.heading && (
+                          <h3 className="font-serif text-base sm:text-lg font-bold tracking-tight text-stone-900 leading-tight">
+                            {content.heading}
+                          </h3>
+                        )}
+
+                        {content.paragraphs?.map((para, pIdx) => (
+                          <p
+                            key={pIdx}
+                            className="font-serif text-[10px] sm:text-[10.5px] text-stone-700 leading-snug"
+                          >
+                            {para}
+                          </p>
+                        ))}
+
+                        {/* Zoomable Flowchart / Technical Plate Image */}
+                        {content.image && (
+                          <div className="relative rounded-lg overflow-hidden border border-stone-300/80 shadow-sm bg-[#FBF9F5] group aspect-[16/9] w-full">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={content.image.src}
+                              alt={content.image.alt}
+                              className="w-full h-full object-contain bg-[#FBF9F5] transition-transform duration-300 group-hover:scale-[1.02]"
+                            />
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setLightboxImage({
+                                  src: content.image!.src,
+                                  title: content.heading || page.chapterTitle,
+                                  caption: content.image!.caption,
+                                  gamut: content.image!.gamut,
+                                });
+                              }}
+                              className="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-white/95 hover:bg-white text-stone-800 text-[8px] font-mono font-semibold border border-stone-300/80 shadow-sm flex items-center gap-1 cursor-pointer"
+                              title="Inspect full-resolution diagram"
+                            >
+                              <Search className="w-2.5 h-2.5 text-stone-600" />
+                              <span>Inspect</span>
+                            </button>
+                            {content.image.caption && (
+                              <div className="absolute inset-x-1.5 bottom-1 px-1.5 py-0.5 rounded bg-black/65 backdrop-blur-sm text-white/95 font-mono text-[7px] truncate pointer-events-none">
+                                {content.image.caption}
+                              </div>
+                            )}
+                          </div>
+                        )}
+
+                        {/* Compact Metrics Row */}
+                        {content.metrics && (
+                          <div className="grid grid-cols-3 gap-1.5">
+                            {content.metrics.map((metric, mIdx) => (
+                              <div
+                                key={mIdx}
+                                className="p-1.5 rounded bg-white/85 border border-stone-200 text-center"
+                              >
+                                <span className="block font-mono text-xs sm:text-sm font-extrabold text-[#1B4D5C]">
+                                  {metric.value}
+                                </span>
+                                <span className="block font-mono text-[7px] uppercase font-bold text-stone-800 truncate">
+                                  {metric.label}
+                                </span>
+                                <span className="block text-[6.5px] text-stone-500 truncate">
+                                  {metric.context}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        {/* Compact Data Table */}
+                        {content.table && (
+                          <div className="rounded border border-stone-200 overflow-hidden bg-white/90">
+                            <table className="w-full text-left border-collapse">
+                              <thead>
+                                <tr className="bg-[#F4EFE6] border-b border-stone-200 font-mono text-[7.5px] uppercase text-stone-700">
+                                  {content.table.headers.map((h, hIdx) => (
+                                    <th key={hIdx} className="px-2 py-1 font-bold">
+                                      {h}
+                                    </th>
+                                  ))}
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-stone-100 font-sans text-[8.5px] sm:text-[9px] text-stone-700">
+                                {content.table.rows.map((row, rIdx) => (
+                                  <tr key={rIdx} className={rIdx % 2 === 1 ? "bg-stone-50/60" : ""}>
+                                    {row.map((cell, cIdx) => (
+                                      <td
+                                        key={cIdx}
+                                        className={`px-2 py-0.5 leading-tight ${
+                                          cIdx === 0 ? "font-mono font-semibold text-stone-900" : ""
+                                        }`}
+                                      >
+                                        {cell}
+                                      </td>
+                                    ))}
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        )}
+
+                        {/* Bullet List */}
+                        {content.bulletList && (
+                          <ul className="space-y-0.5 pl-3 list-disc text-[9px] sm:text-[9.5px] text-stone-700 font-serif leading-tight marker:text-[#1B4D5C]">
+                            {content.bulletList.map((item, bIdx) => (
+                              <li key={bIdx} className="break-words">
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+
+                        {/* Architecture Step Cards */}
+                        {content.architectureSteps && (
+                          <div className="space-y-1">
+                            {content.architectureSteps.map((st, sIdx) => (
+                              <div
+                                key={sIdx}
+                                className="p-1.5 rounded bg-white/85 border border-stone-200"
+                              >
+                                <div className="flex items-center justify-between gap-1 font-mono text-[8px]">
+                                  <span className="font-bold text-stone-900 truncate">
+                                    {st.step}
+                                  </span>
+                                  {st.tag && (
+                                    <span className="px-1 py-0.2 rounded bg-[#1B4D5C]/10 text-[#1B4D5C] font-bold text-[6.5px] shrink-0">
+                                      {st.tag}
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="text-[8.5px] text-stone-600 leading-tight mt-0.5">
+                                  {st.detail}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        {/* Key Points */}
+                        {content.keyPoints && (
+                          <div className="space-y-1">
+                            {content.keyPoints.map((kp, kIdx) => (
+                              <div
+                                key={kIdx}
+                                className="p-1.5 rounded bg-white/80 border border-stone-200/90"
+                              >
+                                <span className="font-mono font-bold text-[8px] uppercase text-[#1B4D5C] block">
+                                  {kp.label}
+                                </span>
+                                <p className="text-[9px] text-stone-700 leading-snug">
+                                  {kp.text}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        {/* Secondary Key Points Grid */}
+                        {content.secondaryKeyPoints && (
+                          <div className="grid grid-cols-2 gap-1.5">
+                            {content.secondaryKeyPoints.map((kp, kIdx) => (
+                              <div
+                                key={kIdx}
+                                className="p-1.5 rounded bg-white/80 border border-stone-200/90"
+                              >
+                                <span className="font-mono font-bold text-[7.5px] uppercase text-[#A14C28] block">
+                                  {kp.label}
+                                </span>
+                                <p className="text-[8.5px] text-stone-700 leading-tight">
+                                  {kp.text}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        {/* Callout Box */}
+                        {content.callout && (
+                          <div
+                            className={`p-2 rounded-md border-l-3 text-[9px] leading-snug ${calloutStyles}`}
+                          >
+                            <span
+                              className={`font-mono font-bold uppercase text-[7.5px] block mb-0.5 ${calloutLabelStyles}`}
+                            >
+                              {content.callout.label}
+                            </span>
+                            <p>{content.callout.text}</p>
+                          </div>
+                        )}
+
+                        {/* Links Row */}
+                        {content.links && (
+                          <div className="flex flex-wrap gap-1.5 pt-1">
+                            {content.links.map((link, lIdx) => (
+                              <a
+                                key={lIdx}
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded font-mono text-[8px] font-bold transition-colors ${
+                                  link.type === "live"
+                                    ? "bg-[#1B4D5C] hover:bg-[#143944] text-white"
+                                    : "bg-stone-200 hover:bg-stone-300 text-stone-800"
+                                }`}
+                              >
+                                <span>{link.label}</span>
+                                <ArrowRight className="w-2.5 h-2.5" />
+                              </a>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Running Footer */}
+                      <div className="pt-1.5 mt-1 border-t border-stone-200/90 flex items-center justify-between font-mono text-[8px] text-stone-400 shrink-0">
+                        <span>
+                          {book.name} {"//"} {page.chapterNumber}
+                        </span>
+                        <span>
+                          PAGE {idx + 4} / {totalPages}
+                        </span>
+                      </div>
+                    </div>
+                  </Page>
+                );
+              })
+            : [
+          /* =================================================================== */
+          /* PAGE 4 (Index 3): FOLIO XX • SYSTEM BLUEPRINT (Left Page of Spread 2)*/
+          /* Strictly fixed height, overflow-hidden, no scrolling               */
+          /* =================================================================== */
+          <Page key="std-page-4" density="soft" className="archival-paper archival-gutter-left border-r border-stone-300/80">
             <div className="w-full h-full p-4 sm:p-6 flex flex-col justify-between overflow-hidden">
               <div>
                 {/* Header */}
@@ -609,13 +891,13 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
                 <span>PRAKASH.PORTFOLIO {"//"} SPEC 02</span>
               </div>
             </div>
-          </Page>
+          </Page>,
 
-          {/* =================================================================== */}
-          {/* PAGE 5 (Index 4): FOLIO XX • TECHNICAL TOOLKIT (Right Page of Spread 2) */}
-          {/* Strictly fixed height, overflow-hidden, no scrolling               */}
-          {/* =================================================================== */}
-          <Page density="soft" className="archival-paper archival-gutter-right border-l border-stone-300/80">
+          /* =================================================================== */
+          /* PAGE 5 (Index 4): FOLIO XX • TECHNICAL TOOLKIT (Right Page of Spread 2) */
+          /* Strictly fixed height, overflow-hidden, no scrolling               */
+          /* =================================================================== */
+          <Page key="std-page-5" density="soft" className="archival-paper archival-gutter-right border-l border-stone-300/80">
             <div className="w-full h-full p-4 sm:p-6 flex flex-col justify-between overflow-hidden">
               <div>
                 {/* Header */}
@@ -697,13 +979,13 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
                 </button>
               </div>
             </div>
-          </Page>
+          </Page>,
 
-          {/* =================================================================== */}
-          {/* PAGE 6 (Index 5): FOLIO XX • EXECUTIVE SUMMARY (Left Page of Spread 3) */}
-          {/* Requirement 3: Dedicated page for project summary                   */}
-          {/* =================================================================== */}
-          <Page density="soft" className="archival-paper archival-gutter-left border-r border-stone-300/80">
+          /* =================================================================== */
+          /* PAGE 6 (Index 5): FOLIO XX • EXECUTIVE SUMMARY (Left Page of Spread 3) */
+          /* Requirement 3: Dedicated page for project summary                   */
+          /* =================================================================== */
+          <Page key="std-page-6" density="soft" className="archival-paper archival-gutter-left border-r border-stone-300/80">
             <div className="w-full h-full p-4 sm:p-6 flex flex-col justify-between overflow-hidden">
               <div>
                 {/* Header */}
@@ -768,13 +1050,13 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
                 <span>PRAKASH.PORTFOLIO {"//"} SPEC 04</span>
               </div>
             </div>
-          </Page>
+          </Page>,
 
-          {/* =================================================================== */}
-          {/* PAGE 7 (Index 6): FOLIO XX • PROJECT OUTCOMES (Right Page of Spread 3) */}
-          {/* Requirement 3: Detailed outcomes on dedicated page, not back cover  */}
-          {/* =================================================================== */}
-          <Page density="soft" className="archival-paper archival-gutter-right border-l border-stone-300/80">
+          /* =================================================================== */
+          /* PAGE 7 (Index 6): FOLIO XX • PROJECT OUTCOMES (Right Page of Spread 3) */
+          /* Requirement 3: Detailed outcomes on dedicated page, not back cover  */
+          /* =================================================================== */
+          <Page key="std-page-7" density="soft" className="archival-paper archival-gutter-right border-l border-stone-300/80">
             <div className="w-full h-full p-4 sm:p-6 flex flex-col justify-between overflow-hidden">
               <div>
                 {/* Header */}
@@ -831,7 +1113,8 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
                 </button>
               </div>
             </div>
-          </Page>
+          </Page>,
+          ]}
 
           {/* =================================================================== */}
           {/* PAGE 8 (Index 7): BACK COVER (Single Hardcover, showCover=true)     */}
@@ -937,13 +1220,13 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
           </button>
 
           <span className="font-mono text-[11px] text-white/70 tracking-wider">
-            {currentPage + 1} / 8
+            {currentPage + 1} / {totalPages}
           </span>
 
           <button
             type="button"
             onClick={() => flipBookRef.current?.pageFlip()?.flipNext()}
-            disabled={currentPage >= 7}
+            disabled={currentPage >= totalPages - 1}
             aria-label="Next page"
             className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-[#FF7018] hover:bg-[#EA5E08] disabled:opacity-25 text-white font-mono text-[11px] font-semibold shadow-md transition-colors cursor-pointer"
           >
@@ -963,7 +1246,7 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between pb-2 mb-2 border-b border-stone-200 font-mono text-xs text-stone-700">
-                <span className="font-bold">{specimen.artifactTitle}</span>
+                <span className="font-bold">{lightboxImage.title}</span>
                 <button
                   onClick={() => setLightboxImage(null)}
                   className="p-1 rounded-md hover:bg-stone-200 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer"
@@ -974,13 +1257,13 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={lightboxImage}
-                alt="High-resolution specimen plate"
+                src={lightboxImage.src}
+                alt={lightboxImage.title}
                 className="max-h-[75vh] w-auto object-contain rounded-lg shadow"
               />
               <div className="pt-2 mt-2 border-t border-stone-200 flex items-center justify-between font-mono text-[10px] text-stone-500">
-                <span>{specimen.figureCaption}</span>
-                <span>{specimen.gamut}</span>
+                <span>{lightboxImage.caption || specimen.figureCaption}</span>
+                <span>{lightboxImage.gamut || specimen.gamut}</span>
               </div>
             </div>
           </div>

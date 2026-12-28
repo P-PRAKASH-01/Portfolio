@@ -7,6 +7,24 @@ export interface Project {
   live: string;
 }
 
+export interface ProjectPageImage {
+  src: string;
+  alt: string;
+  caption?: string;
+  gamut?: string;
+}
+
+export interface ProjectPageTable {
+  headers: string[];
+  rows: string[][];
+}
+
+export interface ProjectPageCallout {
+  label: string;
+  text: string;
+  tone?: "info" | "warning" | "success";
+}
+
 export interface ProjectPageContent {
   heading?: string;
   subheading?: string;
@@ -18,6 +36,11 @@ export interface ProjectPageContent {
   metrics?: { label: string; value: string; context: string }[];
   codeHighlight?: { language: string; title: string; snippet: string };
   links?: { label: string; url: string; type: "github" | "live" | "demo" }[];
+  image?: ProjectPageImage;
+  table?: ProjectPageTable;
+  callout?: ProjectPageCallout;
+  bulletList?: string[];
+  secondaryKeyPoints?: { label: string; text: string }[];
 }
 
 export interface ProjectPage {
@@ -78,6 +101,7 @@ export interface ProjectBook extends Project {
   };
   pages: ProjectPage[];
   specimen?: ProjectSpecimen;
+  useRichPages?: boolean;
 }
 
 export interface Certificate {

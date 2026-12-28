@@ -202,16 +202,18 @@ export const PROJECT_BOOKS: ProjectBook[] = [
   {
     id: "engine-twin",
     volumeNumber: "VOL. 02",
-    name: "Engine Twin of MALE UAV",
+    name: "ENGINE-TWIN",
     category: "Aerospace Simulation",
-    tagline: "Thermodynamic Performance & Health Digital Twin for UAV Engines",
-    edition: "RESEARCH PROTOTYPE // AEROSPACE SPEC",
+    tagline:
+      "An AI-Enabled Digital Twin for Health Monitoring, Fault Diagnosis and Mission Reliability of MALE UAV Aero-Piston Engines",
+    edition: "DATASET v0.2.0 // SIMULATION-FIRST R&D",
     description:
-      "A digital twin modeling propulsion performance, Brayton-cycle thermal dynamics, and health degradation for Medium-Altitude Long-Endurance (MALE) UAV turbofans.",
-    tech: ["Python", "Digital Twin", "Simulation", "NumPy"],
-    image: "/assets/project-placeholder.svg",
+      "An operational full-stack simulation and diagnostic platform integrating a synthetic four-stroke boxer aero-piston engine dataset (115,200 records), Random Forest fault diagnosis, EHI & SDQI health indices, FastAPI backend, and an interactive React + Three.js 3D digital twin.",
+    tech: ["Python", "FastAPI", "React", "TypeScript", "Three.js", "Scikit-learn"],
+    image: "/assets/projects/specimen-engine-twin.jpg",
     github: "https://github.com/P-PRAKASH-01/Engine_Twin",
-    live: "none",
+    live: "https://engine-twin-mauve.vercel.app",
+    useRichPages: true,
     theme: {
       coverBg: "#0A192F", // Deep Aerospace Navy
       coverGradient: "linear-gradient(135deg, #0A192F 0%, #112240 100%)",
@@ -224,181 +226,346 @@ export const PROJECT_BOOKS: ProjectBook[] = [
     },
     summary: {
       problem:
-        "Long-duration unmanned flight requires continuous monitoring of engine degradation; physical test stands are expensive and cannot emulate dynamic atmospheric variations.",
+        "Aero-piston engines in MALE UAVs operate under shifting altitude, thermal loading, mechanical degradation, combustion irregularities, and sensor faults. A single sensor reading rarely reveals overall engine condition, and naive evaluation risks data leakage across familiar simulated engines.",
       solution:
-        "Engineered a parametric thermodynamic digital twin simulator in Python computing real-time gas turbine cycle states across variable flight envelopes.",
+        "A simulation-first digital twin architecture connecting a deterministic synthetic telemetry generator (v0.2.0), Random Forest fault diagnosis across 8 classes, dual monitoring indices (EHI & SDQI), FastAPI diagnostic services, and an interactive React + Three.js 3D engine visualization.",
       architecture:
-        "Multi-stage thermodynamic physics engine mapping ambient intake conditions through compressor pressure ratios, combustion enthalpy changes, and turbine expansion.",
+        "Five modular layers separate simulation and data generation, dataset versioning and held-out experimentation, diagnostic intelligence (Random Forest + EHI/SDQI), FastAPI REST endpoints, and React + Three.js visualization.",
       implementation:
-        "Implemented vector numerical solvers using Python and NumPy to simulate thermal equilibrium, thrust specific fuel consumption (TSFC), and component creep.",
+        "Dataset v0.2.0 generates 115,200 records across 960 flight scenarios and 30 engine configurations at 1 Hz over 10 physical channels. Phase 4B root-cause analysis uncovered Simpson's Paradox and thermal lag, driving Phase 4C refinements including thermal filtering and dual SDQI handling.",
       outcomes:
-        "Successfully produced predictive performance curves across Mach 0.2 to 0.6 and altitude profiles up to 25,000 feet, estimating maintenance intervals.",
+        "Delivered an operational full-stack simulation and diagnostic research platform with reproducible dataset generation, held-out ML experiments, independent Phase 4C audit parity, 25 passing frontend tests, and clear research boundaries distinguishing simulation from physical flight readiness.",
     },
     pages: [
       {
-        pageNumber: 1,
-        chapterNumber: "01",
-        chapterTitle: "Project Identity & Cover",
-        content: {
-          heading: "Turbofan Digital Twin for MALE UAVs",
-          subheading: "AEROSPACE SIMULATION SPEC // VOLUME 02",
-          abstract:
-            "Medium-Altitude Long-Endurance (MALE) Unmanned Aerial Vehicles operate on long mission envelopes (24+ hours). This engineering simulation models thermodynamic state transformations, spool dynamics, and thermal wear for mission-critical engine health diagnostics.",
-          keyPoints: [
-            { label: "Target System", text: "Small-to-Medium Gas Turbine Turbofan Engine" },
-            { label: "Domain", text: "Aerospace Propulsion & Digital Twin Physics" },
-            { label: "Codebase", text: "Python Mathematical Simulation Engine" },
-            { label: "Repository", text: "https://github.com/P-PRAKASH-01/Turbofan" },
-          ],
-        },
-      },
-      {
-        pageNumber: 2,
-        chapterNumber: "02",
-        chapterTitle: "Problem Statement & Flight Envelope",
-        content: {
-          heading: "Propulsion Reliability in Hostile Envelopes",
-          subheading: "AEROSPACE MISSION CHALLENGE",
-          paragraphs: [
-            "MALE UAVs endure wide thermal swings as they climb from sea-level tropical ambient air (35°C) to cruising altitudes above 20,000 feet (-25°C).",
-            "Turbine blade creep, compressor fouling, and nozzle erosion compound over 20- to 30-hour missions. Ground telemetry needs predictive analytical models to verify whether an engine will maintain positive thrust margin throughout loiter phases.",
-            "Physical flight tests to failure are prohibitively dangerous and costly. A software-defined mathematical twin enables continuous virtual stress testing.",
-          ],
-          keyPoints: [
-            { label: "Constraint 1", text: "Extreme ambient density and temperature variations across altitude" },
-            { label: "Constraint 2", text: "Strict fuel efficiency constraints for extended loiter duration" },
-            { label: "Constraint 3", text: "Need for real-time computational speed without requiring supercomputing clusters" },
-          ],
-        },
-      },
-      {
-        pageNumber: 3,
-        chapterNumber: "03",
-        chapterTitle: "Thermodynamic Cycle Architecture",
-        content: {
-          heading: "Brayton-Cycle Computational Stages",
-          subheading: "MULTI-STAGE MATHEMATICAL MODEL",
-          paragraphs: [
-            "The model computes pressure, temperature, and enthalpy differentials across standard gas turbine station indices (0 to 9).",
-          ],
-          architectureSteps: [
-            {
-              step: "Station 0-2: Diffuser & Fan",
-              detail: "Calculates total pressure recovery ratio based on flight Mach number and atmospheric ambient temperature.",
-              tag: "INLET",
-            },
-            {
-              step: "Station 2-3: High-Pressure Compressor",
-              detail: "Applies isentropic compression relations to determine compressor exit temperature and required mechanical shaft power.",
-              tag: "COMPRESSION",
-            },
-            {
-              step: "Station 3-4: Combustor Stage",
-              detail: "Models fuel-air ratio combustion enthalpy release, accounting for burner pressure loss and turbine inlet temperature limits.",
-              tag: "COMBUSTION",
-            },
-            {
-              step: "Station 4-5: Turbine Expansion",
-              detail: "Simulates work extraction across turbine blades to drive the compressor spool, estimating thermal stress.",
-              tag: "EXPANSION",
-            },
-            {
-              step: "Station 5-9: Exhaust Nozzle",
-              detail: "Calculates choked vs. unchoked nozzle exit velocity to determine net engine thrust and TSFC.",
-              tag: "PROPULSION",
-            },
-          ],
-        },
-      },
-      {
         pageNumber: 4,
-        chapterNumber: "04",
-        chapterTitle: "Python Modeling & Verification",
+        chapterNumber: "02",
+        chapterTitle: "Understanding the Problem",
         content: {
-          heading: "Numerical Simulation Implementation",
-          subheading: "ALGORITHMIC APPROACH",
-          techStackDetailed: [
-            { name: "Python 3", role: "Primary computational language executing modular thermodynamic state formulas", category: "Core" },
-            { name: "NumPy", role: "Vectorized numerical arrays solving iterative enthalpy balance equations", category: "Computation" },
-            { name: "SciPy", role: "Non-linear equation solvers evaluating variable specific heat capacities (Cp, Cv)", category: "Analysis" },
-            { name: "Matplotlib", role: "Scientific plotting generating T-s (Temperature-Entropy) and thrust vs. altitude curves", category: "Visualization" },
+          heading: "The Engineering Challenge",
+          subheading: "FOLIO 04 • PROBLEM STATEMENT",
+          paragraphs: [
+            "An aero-piston engine operates under continuously changing environmental and operational conditions. A single sensor value—such as elevated cylinder-head temperature or higher vibration—rarely tells the whole story on its own.",
           ],
-          metrics: [
-            { label: "Altitude Range", value: "0 – 25k ft", context: "Verified standard atmospheric model" },
-            { label: "Simulation Speed", value: "< 50ms", context: "Per full flight-envelope state calculation" },
-            { label: "Cycle Fidelity", value: "Brayton 1D", context: "Isentropic efficiency corrections included" },
+          bulletList: [
+            "Rotational speed and throttle demand variations",
+            "Atmospheric pressure & air-density shifts with altitude",
+            "Sustained thermal loading, CHT & EGT response",
+            "Lubrication, combustion & mechanical vibration changes",
+            "Sensor bias, drift, stuck signals & missing observations",
           ],
+          keyPoints: [
+            {
+              label: "Why a Digital Twin?",
+              text: "Combines a simulated operating model, synthetic telemetry, healthy baseline, fault deviations, diagnostic ML, and a 3D dashboard without requiring physical engine testing for every experiment.",
+            },
+            {
+              label: "Core Research Question",
+              text: "How can diagnostic performance be evaluated without accidentally measuring familiarity with the same simulated engines and scenarios used during training?",
+            },
+          ],
+          callout: {
+            label: "PROBLEM FOCUS",
+            text: "Understand how multiple measurements behave together while explicitly accounting for operating conditions and sensor reliability.",
+            tone: "info",
+          },
         },
       },
       {
         pageNumber: 5,
-        chapterNumber: "05",
-        chapterTitle: "Thermal Health Analytics & Creep",
+        chapterNumber: "03",
+        chapterTitle: "Proposed Solution & Workflow",
         content: {
-          heading: "Predictive Degradation Assessment",
-          subheading: "HEALTH MONITORING LOGIC",
+          heading: "Modular Diagnostic Architecture",
+          subheading: "FOLIO 05 • SYSTEM WORKFLOW",
           paragraphs: [
-            "Beyond nominal cycle calculations, the simulator incorporates health degradation parameters to estimate engine life reduction.",
+            "Instead of an isolated fault classifier, ENGINE-TWIN establishes an end-to-end workflow separating simulation and diagnostic logic from the visualization layer so each component evolves independently.",
           ],
-          keyPoints: [
-            { label: "Compressor Efficiency Drop", text: "Simulates particulate fouling by degrading isentropic efficiency by 1% to 5%." },
-            { label: "Turbine Inlet Temperature Spike", text: "Tracks rising turbine inlet temps as combustion efficiency fluctuates." },
-            { label: "Specific Fuel Consumption", text: "Evaluates the fuel burn penalty incurred when running degraded components." },
-            { label: "Maintenance Decision Threshold", text: "Signals ground crews when fuel consumption exceeds safe mission loiter margins." },
+          image: {
+            src: "/assets/projects/engine-twin-workflow.jpg",
+            alt: "ENGINE-TWIN end-to-end system workflow flowchart from operating conditions through aero-piston simulator, telemetry dataset, diagnostic ML models, EHI and SDQI indices, to full-stack FastAPI, React and Three.js digital twin",
+            caption: "• Fig. 2.1 — End-to-End ENGINE-TWIN Diagnostic Workflow",
+            gamut: "ARCHIVAL FLOWCHART",
+          },
+          architectureSteps: [
+            { step: "Simulation & Telemetry", detail: "Operating conditions feed the aero-piston engine simulator to produce labeled healthy and fault scenarios.", tag: "DATA" },
+            { step: "ML & Dual Indices", detail: "Feature engineering drives 8-class diagnostics alongside EHI and SDQI condition indicators.", tag: "AI / ML" },
+            { step: "API & 3D Twin", detail: "FastAPI serves diagnostics to a React + Three.js interactive monitoring interface.", tag: "FULL-STACK" },
           ],
         },
       },
       {
         pageNumber: 6,
-        chapterNumber: "06",
-        chapterTitle: "Results, Verification & Repository",
+        chapterNumber: "04",
+        chapterTitle: "Four-Stroke Engine Simulation",
         content: {
-          heading: "Research Output & Source Repository",
-          subheading: "VERIFIED REPOSITORY",
+          heading: "Four-Stroke Boxer Kinematics",
+          subheading: "FOLIO 06 • 3D SIMULATION LAYER",
+          image: {
+            src: "/assets/projects/engine-twin-four-stroke.jpg",
+            alt: "Technical blueprint diagram showing the four-stroke aero-piston engine cycle: 1. Intake, 2. Compression, 3. Power, and 4. Exhaust",
+            caption: "• Fig. 2.2 — Four-Stroke Operating Cycle (Intake, Compression, Power, Exhaust)",
+            gamut: "TECHNICAL PLATE",
+          },
           paragraphs: [
-            "All mathematical formulations, script definitions, and parameter tables are maintained openly in the project repository on GitHub.",
+            "A horizontally opposed four-stroke boxer engine serves as the visual and kinematic reference. A CAD-based 11-assembly GLB exterior is paired with animated internal components: crankshaft, four pistons, connecting rods, valves, spark & combustion effects, stroke-colored gas, propeller, camera presets, X-Ray, and Explode modes.",
+          ],
+          callout: {
+            label: "ENGINEERING DISTINCTION",
+            text: "The 3D animation represents engine kinematics and visual simulation—not a validated combustion CFD model or measured thermodynamic engine simulation.",
+            tone: "warning",
+          },
+        },
+      },
+      {
+        pageNumber: 7,
+        chapterNumber: "05A",
+        chapterTitle: "Synthetic Dataset Engineering",
+        content: {
+          heading: "Dataset v0.2.0 Specifications",
+          subheading: "FOLIO 07 • DATA FOUNDATION",
+          paragraphs: [
+            "Real aviation propulsion telemetry is scarce. A deterministic synthetic generator was built to produce reproducible relationships between operating inputs, sensor responses, engine configurations, and fault patterns (960 × 120 = 115,200 records).",
+          ],
+          table: {
+            headers: ["Parameter", "Specification"],
+            rows: [
+              ["Total records", "115,200"],
+              ["Flight scenarios", "960"],
+              ["Engine configurations", "30"],
+              ["Duration per scenario", "120 seconds"],
+              ["Sampling frequency", "1 Hz"],
+              ["Physical diagnostic channels", "10"],
+              ["Dataset version", "0.2.0 (Deterministic)"],
+            ],
+          },
+          keyPoints: [
+            { label: "Flight Phases", text: "Ground run, Climb, Cruise, and Descent." },
+            { label: "Operating Inputs", text: "Throttle %, altitude, ambient temperature, pressure, air density, and operating phase." },
+          ],
+        },
+      },
+      {
+        pageNumber: 8,
+        chapterNumber: "05B",
+        chapterTitle: "Telemetry Channels & Evaluation",
+        content: {
+          heading: "10 Physical Diagnostic Channels",
+          subheading: "FOLIO 08 • TELEMETRY SPEC",
+          table: {
+            headers: ["Channel", "Unit", "Purpose"],
+            rows: [
+              ["RPM", "RPM", "Rotational speed"],
+              ["Manifold pressure", "Pa", "Intake condition"],
+              ["CHT", "°C", "Cylinder-head thermal"],
+              ["EGT", "°C", "Exhaust thermal"],
+              ["Oil temperature", "°C", "Lubrication thermal"],
+              ["Oil pressure", "kPa", "Lubrication pressure"],
+              ["Fuel flow", "kg/s", "Fuel consumption"],
+              ["Power", "kW", "Mechanical power"],
+              ["Torque", "N·m", "Rotational torque"],
+              ["Vibration", "g RMS", "Vibration behaviour"],
+            ],
+          },
+          callout: {
+            label: "PREVENTING DATA LEAKAGE",
+            text: "If identical engine configurations appear in both train and test splits, evaluation becomes overly optimistic. The methodology progressed toward scenario-held-out and engine-held-out protocols.",
+            tone: "info",
+          },
+        },
+      },
+      {
+        pageNumber: 9,
+        chapterNumber: "06",
+        chapterTitle: "Machine Learning & Fault Diagnosis",
+        content: {
+          heading: "Random Forest Diagnostic Pipelines",
+          subheading: "FOLIO 09 • FAULT CLASSIFICATION",
+          paragraphs: [
+            "Two engineered feature configurations were evaluated—Model A (29 features) and Model B (69 features)—using temporal ablation, 5-seed robustness, error analysis, operating-regime stratification, protocol audits, alert-policy comparisons, and latency evaluation.",
           ],
           metrics: [
-            { label: "Architecture", value: "Python / CLI", context: "Direct mathematical execution pipeline" },
-            { label: "Status", value: "VERIFIED", context: "Unit tests validate standard atmospheric tables" },
+            { label: "Model A", value: "29", context: "Engineered features" },
+            { label: "Model B", value: "69", context: "Expanded features" },
+            { label: "Baseline F1", value: "0.4665", context: "Early scenario-held-out RF" },
+          ],
+          keyPoints: [
+            { label: "Engine Classes (4)", text: "Normal, Combustion irregularity, Thermal abnormality, Efficiency degradation." },
+            { label: "Sensor Classes (4)", text: "Sensor bias, Sensor drift, Sensor stuck, Sensor dropout." },
+          ],
+          callout: {
+            label: "HONEST INTERPRETATION",
+            text: "The 0.4665 macro-F1 baseline is not production-ready; it shows why per-class metrics, error analysis, and held-out engine splits matter beyond a single headline score.",
+            tone: "warning",
+          },
+        },
+      },
+      {
+        pageNumber: 10,
+        chapterNumber: "07",
+        chapterTitle: "Engine Health Monitoring",
+        content: {
+          heading: "Dual-Index Monitoring: EHI & SDQI",
+          subheading: "FOLIO 10 • CONDITION INDICES",
+          image: {
+            src: "/assets/projects/engine-twin-ehi-sdqi.jpg",
+            alt: "Dual-index monitoring flowchart splitting 10-channel telemetry into Engine Health Index (EHI) for physical faults and Sensor Data Quality Index (SDQI) for sensor faults, with Phase 4C refinement note",
+            caption: "• Fig. 2.3 — Dual-Index Separation: Engine Health vs. Sensor Quality",
+            gamut: "DIAGNOSTIC FLOWCHART",
+          },
+          keyPoints: [
+            { label: "Situation A — Engine Deviation", text: "Abnormal thermal behaviour with reliable sensors: EHI flags deviation while SDQI confirms data integrity." },
+            { label: "Situation B — Sensor Fault", text: "A stuck temperature sensor with normal peer channels: SDQI flags a data-quality fault instead of misdiagnosing engine failure." },
+          ],
+        },
+      },
+      {
+        pageNumber: 11,
+        chapterNumber: "08",
+        chapterTitle: "Failed Hypotheses & Root-Cause",
+        content: {
+          heading: "Phase 4B → 4C Investigation",
+          subheading: "FOLIO 11 • ROOT-CAUSE ANALYSIS",
+          paragraphs: [
+            "During Phase 4B, five initial health-index hypotheses failed evaluation. Rather than shipping a flawed score, the project executed a dedicated root-cause investigation and Phase 4C audit.",
+          ],
+          keyPoints: [
+            { label: "Simpson's Paradox", text: "Aggregated scores hid regime-specific behaviour across ground run, climb, cruise, and descent—requiring stratified evaluation." },
+            { label: "Thermal Lag", text: "Engine temperatures do not respond instantaneously to throttle or load shifts; static baselines mislabeled normal transients as faults." },
+            { label: "Phase 4C Refinement", text: "Introduced thermal filtering, tolerance scaling, dual SDQI handling (documented min SDQI: 5.54), and audit validation." },
+            { label: "Independent Audit", text: "Verified 100% code parity for the audited implementation while preserving and flagging a Phase 4A static plausibility bug." },
+          ],
+          callout: {
+            label: "ENGINEERING TAKEAWAY",
+            text: "A defensible diagnostic architecture emerges through hypothesis testing, failure analysis, refinement, and independent verification—not model training alone.",
+            tone: "success",
+          },
+        },
+      },
+      {
+        pageNumber: 12,
+        chapterNumber: "09–10",
+        chapterTitle: "Full-Stack Architecture",
+        content: {
+          heading: "Five Connected System Layers",
+          subheading: "FOLIO 12 • FULL-STACK TWIN",
+          architectureSteps: [
+            { step: "Layer 1 — Simulation & Data Gen", detail: "Deterministic engine configs, flight-phase simulation, telemetry, and fault scenarios.", tag: "PY" },
+            { step: "Layer 2 — Data & Experiments", detail: "Dataset v0.2.0 versioning, feature engineering, held-out splits, and reports.", tag: "MLOPS" },
+            { step: "Layer 3 — Diagnostic Intelligence", detail: "Random Forest classifiers, healthy baseline comparison, EHI & SDQI indices.", tag: "AI" },
+            { step: "Layer 4 — FastAPI Services", detail: "REST endpoints: /api/health, /api/predict, /api/scenarios, and /api/engines.", tag: "API" },
+            { step: "Layer 5 — React + Three.js UI", detail: "3D engine inspection, live telemetry charts, EHI/SDQI gauges, and trend overlays.", tag: "UI" },
+          ],
+        },
+      },
+      {
+        pageNumber: 13,
+        chapterNumber: "11–12",
+        chapterTitle: "Tech Stack & Decisions",
+        content: {
+          heading: "Stack & Engineering Trade-offs",
+          subheading: "FOLIO 13 • IMPLEMENTATION",
+          table: {
+            headers: ["Layer", "Technologies"],
+            rows: [
+              ["Languages", "Python, TypeScript"],
+              ["ML & Data", "Scikit-learn (RF), NumPy, Pandas, Joblib"],
+              ["Backend", "FastAPI, Uvicorn"],
+              ["Frontend", "React, Vite, Tailwind CSS"],
+              ["Visualization", "Three.js, glTF / GLB, Recharts"],
+              ["Testing & Host", "unittest, Vitest, Vercel"],
+            ],
+          },
+          secondaryKeyPoints: [
+            { label: "Leakage Risk", text: "Mitigated via scenario- and engine-held-out evaluation protocols." },
+            { label: "Sensor Unreliability", text: "Decoupled using SDQI alongside EHI." },
+            { label: "Static 3D Model", text: "Extended with internal four-stroke kinematic animation." },
+            { label: "Static Thresholds", text: "Addressed with thermal lag analysis & tolerance scaling." },
+          ],
+        },
+      },
+      {
+        pageNumber: 14,
+        chapterNumber: "13–14",
+        chapterTitle: "Verification & Outcomes",
+        content: {
+          heading: "Testing, Verification & Results",
+          subheading: "FOLIO 14 • DELIVERABLES",
+          metrics: [
+            { label: "Records", value: "115.2K", context: "960 scenarios × 120s" },
+            { label: "Engines", value: "30", context: "Configured profiles" },
+            { label: "UI Tests", value: "25", context: "Across 5 test files" },
+          ],
+          keyPoints: [
+            { label: "Dataset & Core Engine", text: "Automated workspace validation, deterministic generation, and core unit tests." },
+            { label: "Experimental Rigor", text: "Multi-seed robustness, held-out splits, error analysis, and Phase 4C audit parity." },
+            { label: "Full-Stack Platform", text: "Connected FastAPI diagnostic service with React + Three.js monitoring dashboard and production build verification." },
+            { label: "Research Documentation", text: "Dataset spec, architecture overview, phase summaries, and audit reports." },
+          ],
+          callout: {
+            label: "VERIFICATION BOUNDARY",
+            text: "Passing software tests confirms implementation behaviour under tested conditions; it does not establish physical engine accuracy or flight readiness.",
+            tone: "info",
+          },
+        },
+      },
+      {
+        pageNumber: 15,
+        chapterNumber: "15–18",
+        chapterTitle: "Limitations, Roadmap & Refs",
+        content: {
+          heading: "Boundaries, Roadmap & Sources",
+          subheading: "FOLIO 15 • RESEARCH HORIZON",
+          keyPoints: [
+            { label: "Current Limitations", text: "Synthetic data only (no real MALE UAV or DRDO measurements), no validated piston-engine RUL (C-MAPSS turbofan is separate), and no FAA/EASA airworthiness certification." },
+            { label: "5-Stage Roadmap", text: "1. Validate simulator vs references • 2. Calibration & robustness • 3. Adaptive baselines • 4. Physics-grounded RUL • 5. Richer twin & physical telemetry." },
+          ],
+          bulletList: [
+            "docs/architecture/overview.md",
+            "docs/dataset/dataset_spec.md",
+            "docs/experiments/phase_summary.md",
+            "Engine/v0.2/reports/diagnostics_v0.2/phase_4c/phase4c_audit_report.md",
+            "Engine/v0.2/src/generate_dataset.py",
           ],
           links: [
-            { label: "Inspect Source Code (GitHub)", url: "https://github.com/P-PRAKASH-01/Turbofan", type: "github" },
+            { label: "Live App (Vercel)", url: "https://engine-twin-mauve.vercel.app", type: "live" },
+            { label: "GitHub Repository", url: "https://github.com/P-PRAKASH-01/Engine_Twin", type: "github" },
           ],
         },
       },
     ],
     specimen: {
-      folioLeft: "FOLIO 04 • SPECIMEN PLATE",
-      artifactTitle: "ARTIFACT 02 // THERMODYNAMIC TWIN SPECIMEN",
+      folioLeft: "FOLIO 02 • SPECIMEN PLATE",
+      artifactTitle: "ARTIFACT 02 // ENGINE-TWIN DIGITAL SPECIMEN",
       paperType: "160 GSM Archival\nCOLD PRESSED LINEN",
       image: "/assets/projects/specimen-engine-twin.jpg",
-      figureCaption: "• Fig. 2.1 — UAV Turbofan Brayton Telemetry",
+      figureCaption: "• Fig. 2.0 — Four-Stroke Boxer Aero-Piston Digital Twin",
       gamut: "CYAN • AEROSPACE DCI-P3",
-      quote: "“Physical engines degrade in silence; digital twins listen to every thermal pulse.”",
-      quoteSource: "— Propulsion Dynamics Fieldnote, Monograph IV: Brayton Enthalpy",
+      quote:
+        "“Transform synthetic engine operating conditions into interpretable diagnostic information through a connected simulation, machine learning, and visualization architecture.”",
+      quoteSource: "— ENGINE-TWIN Executive Proposition • Dataset v0.2.0",
       chromatics: [
         { name: "Aerospace Navy", hex: "#0A192F" },
         { name: "Telemetry Cyan", hex: "#06B6D4" },
-        { name: "Linen", hex: "#F4EFE6" },
+        { name: "Parchment", hex: "#FBF9F5" },
       ],
-      editionStamp: "ED. 02 / 2025",
-      badge: "AEROSPACE DYNAMICS",
+      editionStamp: "v0.2.0 / 2026",
+      badge: "AEROSPACE • AI / ML",
       badgeBg: "#1B4D5C",
       badgeText: "#FFFFFF",
-      folioRight: "FOLIO 05 • MONOGRAPH",
-      phase: "AEROSPACE SIMULATION • PHASE II",
-      monographTitle: "The Thermodynamics of Flight",
-      role: { title: "Simulation Engineer", subtitle: "Physics Modeling & Python" },
-      cycle: { duration: "4 Months", subtitle: "Cycle Formulation & Test" },
-      metric: { value: "< 12ms", label: "Per-Cycle Step Latency" },
-      dropCap: "T",
+      folioRight: "FOLIO 03 • EXECUTIVE SUMMARY",
+      phase: "SECTION 01 • EXECUTIVE OVERVIEW",
+      monographTitle: "ENGINE-TWIN: Simulation-First Digital Twin",
+      role: { title: "Lead Researcher", subtitle: "Simulation & Full-Stack" },
+      cycle: { duration: "v0.2.0", subtitle: "960 Scenarios • 115.2K Rows" },
+      metric: { value: "8 Classes", label: "Engine & Sensor Faults" },
+      dropCap: "U",
       monographParagraphs: [
-        "urbofan engines operating on Medium-Altitude Long-Endurance (MALE) UAVs endure severe atmospheric variations and gradual thermal degradation across extended flight envelopes. Physical test stands are prohibitive, making predictive computation essential. We formulated a thermodynamic gas turbine cycle twin in Python to model real-time enthalpy transitions.",
-        "By mapping ambient intake temperatures through compressor stage pressure ratios into turbine expansion vectors, the twin computes degradation curves with millisecond fidelity. The interface mirrors flight instrumentation consoles, providing ground controllers with continuous diagnostic foresight.",
+        "nmanned Aerial Vehicles (UAVs) designed for Medium-Altitude Long-Endurance (MALE) missions rely on propulsion systems that sustain extended operations under changing thermal load, altitude, combustion behaviour, and sensor faults. ENGINE-TWIN integrates physics-informed synthetic simulation, ML fault diagnosis, dual health indices (EHI & SDQI), and an interactive 3D boxer aero-piston engine.",
+        "A deterministic v0.2.0 telemetry generator drives diagnostic model experiments connected via a FastAPI backend to a React + Three.js dashboard. The platform is deliberately simulation-first: an engineering and research foundation, not a certified aircraft monitoring product.",
       ],
-      tags: ["Python", "Brayton Cycle", "NumPy Vectorization", "State Estimation"],
-      readingDuration: "6 min reading duration",
+      tags: ["Aero-Piston", "Dataset v0.2.0", "EHI & SDQI", "FastAPI + Three.js"],
+      readingDuration: "8 min reading duration",
     },
   },
   {
@@ -1383,6 +1550,7 @@ const CASE_STUDIES: Record<string, {
 };
 
 for (const book of PROJECT_BOOKS) {
+  if (book.useRichPages) continue;
   const study = CASE_STUDIES[book.id];
   if (!study) continue;
   book.name = study.name ?? book.name;
