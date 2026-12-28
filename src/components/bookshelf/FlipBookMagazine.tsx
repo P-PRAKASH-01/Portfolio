@@ -84,34 +84,92 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
       gamut?: string;
     } | null>(null);
     const totalPages = book.useRichPages ? book.pages.length + 4 : 8;
+    const isFlippingRef = useRef<boolean>(false);
+    const flipLockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const lastSizeRef = useRef<{ width: number; height: number; isMobile: boolean | null }>({
+      width: 0,
+      height: 0,
+      isMobile: null,
+    });
     const [dimensions, setDimensions] = useState<{ width: number; height: number }>({
       width: 340,
       height: 520,
     });
 
-    // Detect viewport (< 1024px = single-page portrait mode; >= 1024px = double-page spread)
+    const lockFlipBriefly = (durationMs: number) => {
+      isFlippingRef.current = true;
+      if (flipLockTimerRef.current) clearTimeout(flipLockTimerRef.current);
+      flipLockTimerRef.current = setTimeout(() => {
+        isFlippingRef.current = false;
+      }, durationMs);
+    };
+
+    const safeFlipNext = () => {
+      if (isFlippingRef.current || currentPage >= totalPages - 1) return;
+      try {
+        lockFlipBriefly(isMobile ? 460 : 700);
+        flipBookRef.current?.pageFlip()?.flipNext();
+      } catch (e) {
+        isFlippingRef.current = false;
+        console.warn("flipNext warning:", e);
+      }
+    };
+
+    const safeFlipPrev = () => {
+      if (isFlippingRef.current || currentPage <= 0) return;
+      try {
+        lockFlipBriefly(isMobile ? 460 : 700);
+        flipBookRef.current?.pageFlip()?.flipPrev();
+      } catch (e) {
+        isFlippingRef.current = false;
+        console.warn("flipPrev warning:", e);
+      }
+    };
+
     useEffect(() => {
-      const handleResize = () => {
+      return () => {
+        if (flipLockTimerRef.current) clearTimeout(flipLockTimerRef.current);
+      };
+    }, []);
+
+    // Detect viewport (< 1024px = single-page portrait mode; >= 1024px = double-page spread)
+    // Ignore tiny mobile URL-bar height changes so StPageFlip never jumps or remounts mid-flip.
+    useEffect(() => {
+      let resizeTimer: ReturnType<typeof setTimeout> | null = null;
+
+      const computeDimensions = (force = false) => {
         const width = window.innerWidth;
         const height = window.innerHeight;
         const portraitMode = width < 1024;
+        const prev = lastSizeRef.current;
+
+        if (
+          !force &&
+          prev.isMobile === portraitMode &&
+          Math.abs(width - prev.width) < 12 &&
+          Math.abs(height - prev.height) < (portraitMode ? 90 : 20)
+        ) {
+          return;
+        }
+
+        lastSizeRef.current = { width, height, isMobile: portraitMode };
         setIsMobile(portraitMode);
 
         if (portraitMode) {
-          const calculatedWidth = Math.min(width - 28, 430);
-          const calculatedHeight = Math.min(height - 116, 610);
+          const calculatedWidth = Math.min(width - 24, 430);
+          const calculatedHeight = Math.min(height - 108, 640);
           setDimensions({
             width: Math.max(calculatedWidth, 280),
-            height: Math.max(calculatedHeight, 440),
+            height: Math.max(calculatedHeight, 480),
           });
         } else {
           const maxSpreadPageWidth = Math.floor((width - 140) / 2);
           const availableHeight = height - 64;
-          const calculatedHeight = Math.min(availableHeight, 630);
+          const calculatedHeight = Math.min(availableHeight, 640);
           const calculatedWidth = Math.min(
             Math.round(calculatedHeight * 0.72),
             maxSpreadPageWidth,
-            460
+            465
           );
           const finalHeight = Math.min(
             calculatedHeight,
@@ -125,31 +183,34 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
         setIsReady(true);
       };
 
-      handleResize();
+      const handleResize = () => {
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => computeDimensions(false), 150);
+      };
+
+      computeDimensions(true);
       window.addEventListener("resize", handleResize);
-      return () => window.removeEventListener("resize", handleResize);
+      return () => {
+        if (resizeTimer) clearTimeout(resizeTimer);
+        window.removeEventListener("resize", handleResize);
+      };
     }, []);
 
     // Expose flip controls to parent component
     useImperativeHandle(ref, () => ({
       flipNext: () => {
-        try {
-          flipBookRef.current?.pageFlip()?.flipNext();
-        } catch (e) {
-          console.warn("flipNext warning:", e);
-        }
+        safeFlipNext();
       },
       flipPrev: () => {
-        try {
-          flipBookRef.current?.pageFlip()?.flipPrev();
-        } catch (e) {
-          console.warn("flipPrev warning:", e);
-        }
+        safeFlipPrev();
       },
       flip: (pageIndex: number) => {
         try {
+          if (isFlippingRef.current) return;
+          lockFlipBriefly(isMobile ? 460 : 700);
           flipBookRef.current?.pageFlip()?.flip(pageIndex);
         } catch (e) {
+          isFlippingRef.current = false;
           console.warn("flip warning:", e);
         }
       },
@@ -163,6 +224,11 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
     }));
 
     const handleFlip = (e: { data: number }) => {
+      isFlippingRef.current = false;
+      if (flipLockTimerRef.current) {
+        clearTimeout(flipLockTimerRef.current);
+        flipLockTimerRef.current = null;
+      }
       setCurrentPage(e.data);
       if (onPageChange) {
         onPageChange(e.data, totalPages);
@@ -211,7 +277,7 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
 
         {/* Floating Left Page Pill Button (Desktop 1024px+) */}
         <button
-          onClick={() => flipBookRef.current?.pageFlip()?.flipPrev()}
+          onClick={safeFlipPrev}
           disabled={currentPage === 0}
           className="hidden lg:flex absolute left-2 xl:left-4 z-40 flex-col items-center justify-center px-3 py-4 rounded-xl bg-white/95 hover:bg-white text-stone-700 hover:text-stone-950 disabled:opacity-20 disabled:cursor-not-allowed shadow-xl border border-stone-200/90 backdrop-blur-md font-mono text-[9px] font-bold tracking-widest cursor-pointer transition-all transform hover:scale-105 active:scale-95"
           title="Previous page (or use Left Arrow key)"
@@ -222,7 +288,7 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
 
         {/* Floating Right Page Pill Button (Desktop 1024px+) */}
         <button
-          onClick={() => flipBookRef.current?.pageFlip()?.flipNext()}
+          onClick={safeFlipNext}
           disabled={currentPage >= totalPages - 1}
           className="hidden lg:flex absolute right-2 xl:right-4 z-40 flex-col items-center justify-center px-3 py-4 rounded-xl bg-white/95 hover:bg-white text-stone-700 hover:text-stone-950 disabled:opacity-20 disabled:cursor-not-allowed shadow-xl border border-stone-200/90 backdrop-blur-md font-mono text-[9px] font-bold tracking-widest cursor-pointer transition-all transform hover:scale-105 active:scale-95"
           title="Next page (or use Right Arrow key)"
@@ -234,7 +300,7 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
         {/* Main 3D HTMLFlipBook (mounted only after viewport measurement to prevent StPageFlip collapse) */}
         {isReady ? (
         <HTMLFlipBook
-          key={`${book.id}-${isMobile ? "portrait" : "spread"}-${dimensions.width}x${dimensions.height}`}
+          key={`${book.id}-${isMobile ? "portrait" : "spread"}`}
           ref={flipBookRef}
           width={dimensions.width}
           height={dimensions.height}
@@ -243,18 +309,23 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
           maxWidth={500}
           minHeight={440}
           maxHeight={680}
-          drawShadow={true}
-          maxShadowOpacity={0.55}
+          drawShadow={!isMobile}
+          maxShadowOpacity={isMobile ? 0.2 : 0.55}
           showCover={true}
-          mobileScrollSupport={false}
+          mobileScrollSupport={true}
           usePortrait={isMobile}
-          flippingTime={650}
+          flippingTime={isMobile ? 420 : 650}
           useMouseEvents={true}
-          swipeDistance={20}
-          showPageCorners={true}
-          disableFlipByClick={false}
+          swipeDistance={isMobile ? 45 : 20}
+          showPageCorners={!isMobile}
+          disableFlipByClick={isMobile}
           clickEventForward={true}
           onFlip={handleFlip}
+          onChangeState={(e: { data: string }) => {
+            if (e.data === "read") {
+              isFlippingRef.current = false;
+            }
+          }}
           className="shadow-2xl rounded-r-lg"
           style={{ margin: "0 auto" }}
         >
@@ -384,7 +455,7 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
                         gamut: specimen.gamut,
                       });
                     }}
-                    className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-white/90 hover:bg-white text-stone-800 text-[9px] font-mono font-semibold border border-white/70 shadow-sm flex items-center gap-1 backdrop-blur-sm transition-all cursor-pointer"
+                    className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-white/95 hover:bg-white text-stone-800 text-[9px] font-mono font-semibold border border-stone-200 shadow-sm flex items-center gap-1 transition-all cursor-pointer"
                     title="Click to view full-resolution specimen"
                   >
                     <Search className="w-2.5 h-2.5 text-stone-600" />
@@ -393,10 +464,10 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
 
                   {/* Bottom Caption & Gamut Row (Flex prevents collision on narrow screens) */}
                   <div className="absolute inset-x-2 bottom-1.5 flex items-center justify-between gap-2 pointer-events-none">
-                    <div className="px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-white/95 font-mono text-[8px] truncate min-w-0">
+                    <div className="px-2 py-0.5 rounded bg-black/75 text-white/95 font-mono text-[8px] truncate min-w-0">
                       {specimen.figureCaption}
                     </div>
-                    <div className="px-1.5 py-0.5 rounded bg-black/65 backdrop-blur-sm text-white/80 font-mono text-[7.5px] uppercase tracking-wider flex-shrink-0">
+                    <div className="px-1.5 py-0.5 rounded bg-black/75 text-white/85 font-mono text-[7.5px] uppercase tracking-wider flex-shrink-0">
                       {specimen.gamut}
                     </div>
                   </div>
@@ -509,15 +580,20 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
                   </div>
                 </div>
 
-                {/* Monograph Prose with Drop Cap - Tailored to fit without scrolling */}
-                <div className="font-serif text-[11px] sm:text-[12px] text-stone-800 leading-relaxed space-y-1.5 mb-2.5">
-                  <p className="line-clamp-4">
+                {/* Monograph Prose with Drop Cap - Fills page naturally */}
+                <div className="font-serif text-[11px] sm:text-[11.5px] text-stone-800 leading-relaxed space-y-2 mb-2.5">
+                  <p>
                     <span className="drop-cap-editorial">{specimen.dropCap}</span>
                     {specimen.monographParagraphs[0]}
                   </p>
                   {specimen.monographParagraphs[1] && (
-                    <p className="line-clamp-3 hidden sm:block text-stone-700">
+                    <p className="text-stone-700">
                       {specimen.monographParagraphs[1]}
+                    </p>
+                  )}
+                  {specimen.monographParagraphs[2] && (
+                    <p className="text-stone-700">
+                      {specimen.monographParagraphs[2]}
                     </p>
                   )}
                 </div>
@@ -546,7 +622,7 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
 
                 {/* SPREAD 02 Button */}
                 <button
-                  onClick={() => flipBookRef.current?.pageFlip()?.flipNext()}
+                  onClick={safeFlipNext}
                   className="inline-flex items-center gap-1 px-2 py-1 rounded bg-stone-200/70 hover:bg-stone-300 text-stone-700 font-bold transition-all text-[8px] cursor-pointer"
                 >
                   <span>SPREAD 02</span>
@@ -594,10 +670,10 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
                         </span>
                       </div>
 
-                      {/* Scroll-safe Interior Body */}
-                      <div className="flex-1 min-h-0 space-y-2 overflow-y-auto pr-0.5">
+                      {/* Top-to-Bottom Balanced Editorial Body */}
+                      <div className="flex-1 min-h-0 flex flex-col justify-between gap-1.5 overflow-hidden">
                         {content.heading && (
-                          <h3 className="font-serif text-base sm:text-lg font-bold tracking-tight text-stone-900 leading-tight">
+                          <h3 className="font-serif text-[15px] sm:text-[17px] font-bold tracking-tight text-stone-900 leading-tight shrink-0">
                             {content.heading}
                           </h3>
                         )}
@@ -605,7 +681,7 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
                         {content.paragraphs?.map((para, pIdx) => (
                           <p
                             key={pIdx}
-                            className="font-serif text-[10px] sm:text-[10.5px] text-stone-700 leading-snug"
+                            className="font-serif text-[9.5px] sm:text-[10px] text-stone-700 leading-[1.35]"
                           >
                             {para}
                           </p>
@@ -613,12 +689,14 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
 
                         {/* Zoomable Flowchart / Technical Plate Image */}
                         {content.image && (
-                          <div className="relative rounded-lg overflow-hidden border border-stone-300/80 shadow-sm bg-[#FBF9F5] group aspect-[16/9] w-full">
+                          <div className="relative rounded-lg overflow-hidden border border-stone-300/80 shadow-sm bg-[#FBF9F5] group aspect-[16/9] w-full shrink-0">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                               src={content.image.src}
                               alt={content.image.alt}
-                              className="w-full h-full object-contain bg-[#FBF9F5] transition-transform duration-300 group-hover:scale-[1.02]"
+                              loading="eager"
+                              decoding="async"
+                              className="w-full h-full object-contain bg-[#FBF9F5]"
                             />
                             <button
                               type="button"
@@ -631,14 +709,14 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
                                   gamut: content.image!.gamut,
                                 });
                               }}
-                              className="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-white/95 hover:bg-white text-stone-800 text-[8px] font-mono font-semibold border border-stone-300/80 shadow-sm flex items-center gap-1 cursor-pointer"
+                              className="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-white/95 hover:bg-white text-stone-800 text-[7.5px] font-mono font-semibold border border-stone-300/80 shadow-sm flex items-center gap-1 cursor-pointer"
                               title="Inspect full-resolution diagram"
                             >
                               <Search className="w-2.5 h-2.5 text-stone-600" />
                               <span>Inspect</span>
                             </button>
                             {content.image.caption && (
-                              <div className="absolute inset-x-1.5 bottom-1 px-1.5 py-0.5 rounded bg-black/65 backdrop-blur-sm text-white/95 font-mono text-[7px] truncate pointer-events-none">
+                              <div className="absolute inset-x-1.5 bottom-1 px-1.5 py-0.5 rounded bg-black/75 text-white/95 font-mono text-[6.5px] truncate pointer-events-none">
                                 {content.image.caption}
                               </div>
                             )}
@@ -1210,7 +1288,7 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
         <div className="lg:hidden mt-3 flex items-center justify-center gap-4 z-40">
           <button
             type="button"
-            onClick={() => flipBookRef.current?.pageFlip()?.flipPrev()}
+            onClick={safeFlipPrev}
             disabled={currentPage === 0}
             aria-label="Previous page"
             className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-25 text-white font-mono text-[11px] font-semibold border border-white/15 backdrop-blur-md transition-colors cursor-pointer"
@@ -1225,7 +1303,7 @@ export const FlipBookMagazine = forwardRef<FlipBookMagazineRef, FlipBookMagazine
 
           <button
             type="button"
-            onClick={() => flipBookRef.current?.pageFlip()?.flipNext()}
+            onClick={safeFlipNext}
             disabled={currentPage >= totalPages - 1}
             aria-label="Next page"
             className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-[#FF7018] hover:bg-[#EA5E08] disabled:opacity-25 text-white font-mono text-[11px] font-semibold shadow-md transition-colors cursor-pointer"

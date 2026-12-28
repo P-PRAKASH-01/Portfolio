@@ -301,13 +301,22 @@ textarea:focus-visible {
 
 /* StPageFlip Professional Heyzine-Quality Realism & Shadow Enhancements */
 .stf__parent {
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .stf__block {
   perspective: 2400px !important;
+}
+
+.stf__item,
+.stf__item .page {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
 }
 
 .stf__outerShadow,
@@ -319,6 +328,18 @@ textarea:focus-visible {
 .stf__hardShadow,
 .stf__hardInnerShadow {
   pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+  .stf__block {
+    perspective: 1400px !important;
+  }
+
+  .stf__outerShadow,
+  .stf__innerShadow {
+    mix-blend-mode: normal;
+    opacity: 0.35;
+  }
 }
 
 /* Motion Preferences */
