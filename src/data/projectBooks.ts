@@ -846,16 +846,17 @@ export const PROJECT_BOOKS: ProjectBook[] = [
   {
     id: "garments-ecommerce",
     volumeNumber: "VOL. 05",
-    name: "Garments E-commerce Website",
+    name: "Sri Sai Garments",
     category: "E-Commerce Systems",
-    tagline: "Lightweight Responsive Apparel Storefront & Inventory Filtering",
-    edition: "STUDENT CAPSTONE // WEB COMMERCE",
+    tagline: "Building a Lightweight Digital Storefront for a Garment Business",
+    edition: "FREELANCE CLIENT PROJECT // COMPLETED",
     description:
-      "A responsive online storefront for browsing apparel collections, dynamic catalogue filtering, shopping cart management, and seamless product inspection.",
-    tech: ["HTML5", "CSS3", "JavaScript"],
-    image: "/assets/project-placeholder.svg",
+      "A lightweight, responsive digital storefront for a garment business combining a searchable public catalogue, persistence-first WhatsApp enquiries, and a protected Supabase-backed administrator workspace.",
+    tech: ["React 19", "React Router 7", "Tailwind CSS 4", "Vite 8", "Supabase", "Vercel"],
+    image: "/assets/projects/specimen-garments.jpg",
     github: "https://github.com/P-PRAKASH-01/Sri-Sai-Garments",
-    live: "",
+    live: "https://sri-sai-garments.vercel.app",
+    useRichPages: true,
     theme: {
       coverBg: "#18181B", // Carbon Charcoal
       coverGradient: "linear-gradient(135deg, #18181B 0%, #27272A 100%)",
@@ -868,175 +869,207 @@ export const PROJECT_BOOKS: ProjectBook[] = [
     },
     summary: {
       problem:
-        "Modern e-commerce templates are frequently bogged down with multi-megabyte bundle sizes, degrading mobile load times for basic catalog browsing.",
+        "The initial garment storefront stored catalogue and enquiry data in browser-local storage—preventing centralized updates across devices, structured enquiry handling, and production-safe admin authentication.",
       solution:
-        "Developed a lightweight, high-performance storefront implementing reactive product filtering, modal product views, and cart calculation in clean native JavaScript.",
+        "A catalogue-first React 19 storefront paired with WhatsApp enquiries (persisted before handoff) and a protected Supabase-backed admin workspace for products, categories, galleries, enquiries, banners, and SEO settings.",
       architecture:
-        "Modular DOM components -> inventory data structures -> filter state manager -> cart state controller -> responsive grid presentation.",
+        "React 19 + React Router 7 serves both the public storefront and admin workspace, backed by Supabase PostgreSQL (RLS), Supabase Auth, and Supabase Storage, deployed on Vercel.",
       implementation:
-        "Built using pure semantic HTML5, modern CSS Grid/Flexbox layouts with smooth transitions, and client-side cart persistence.",
+        "Replaced local-storage state with modular service files (productService, enquiryService, storeService), relational migrations with Row Level Security, and a clearly labeled local preview fallback when Supabase is unconfigured.",
       outcomes:
-        "Delivered a fluid, instant-loading storefront prototype highlighting clean frontend fundamentals, accessible controls, and modular code organization.",
+        "Completed and delivered as a paid freelance engagement with live deployment on Vercel, centralized store operations, private enquiry management, CSV export, and WhatsApp communication.",
     },
     pages: [
       {
-        pageNumber: 1,
-        chapterNumber: "01",
-        chapterTitle: "Project Identity & Cover",
-        content: {
-          heading: "Garments E-Commerce Storefront",
-          subheading: "WEB COMMERCE ARCHITECTURE // VOLUME 05",
-          abstract:
-            "This project focuses on the core foundations of digital commerce: sub-second catalogue browsing, responsive apparel filtering, clean card presentation, and stateful cart management without relying on heavy external dependencies.",
-          keyPoints: [
-            { label: "Focus Domain", text: "Digital Apparel Retail & Catalogue Systems" },
-            { label: "Architecture", text: "Zero-Dependency Native Web Architecture" },
-            { label: "Core Principles", text: "Sub-Second Rendering & Responsive Flexbox/Grid" },
-            { label: "Repository", text: "https://github.com/P-PRAKASH-01/IWP" },
-          ],
-        },
-      },
-      {
-        pageNumber: 2,
-        chapterNumber: "02",
-        chapterTitle: "Problem Statement & Storefront Performance",
-        content: {
-          heading: "The Bloat Problem in Modern Web Retail",
-          subheading: "TECHNICAL CONTEXT",
-          paragraphs: [
-            "Many modern e-commerce storefronts load megabytes of tracking scripts, complex CSS-in-JS runtimes, and heavy dependencies before displaying a single product card to the customer.",
-            "On low-bandwidth mobile connections, this results in significant customer drop-off and frustrating layout shifts during initial load.",
-            "This project demonstrates how clean semantic markup and modern native JavaScript can achieve fluid, instantaneous shopping interactions with near-zero bundle weight.",
-          ],
-          keyPoints: [
-            { label: "Goal 1", text: "Eliminate bundle overhead while maintaining rich interactive features" },
-            { label: "Goal 2", text: "Provide immediate multi-category filtering with zero page reload latency" },
-            { label: "Goal 3", text: "Ensure total visual consistency across mobile and desktop breakpoints" },
-          ],
-        },
-      },
-      {
-        pageNumber: 3,
-        chapterNumber: "03",
-        chapterTitle: "Catalogue State Architecture & Filtering",
-        content: {
-          heading: "State Management & Filtering Pipeline",
-          subheading: "SYSTEM FLOW",
-          paragraphs: [
-            "The client maintains an in-memory inventory array, reacting to user filter changes through pure functional array transformations.",
-          ],
-          architectureSteps: [
-            {
-              step: "Inventory Data Model",
-              detail: "Structured product records containing IDs, titles, categories, pricing, sizes, and image references.",
-              tag: "MODEL",
-            },
-            {
-              step: "Filter State Engine",
-              detail: "Listens for user filter toggles (apparel category, price thresholds) and evaluates predicate logic.",
-              tag: "FILTER",
-            },
-            {
-              step: "DOM Re-render Pipeline",
-              detail: "Updates the catalogue grid with smooth CSS opacity transitions, avoiding entire document refreshes.",
-              tag: "RENDER",
-            },
-            {
-              step: "Cart State Controller",
-              detail: "Adds items, updates quantities, and calculates line-item totals and order taxes in real-time.",
-              tag: "CART",
-            },
-          ],
-        },
-      },
-      {
         pageNumber: 4,
-        chapterNumber: "04",
-        chapterTitle: "Implementation & Web Standards",
+        chapterNumber: "02–04",
+        chapterTitle: "Problem, Objectives & Solution",
         content: {
-          heading: "Pure Web Standards Implementation",
-          subheading: "CODE DISCIPLINE",
-          techStackDetailed: [
-            { name: "Semantic HTML5", role: "Clean document structure utilizing section, article, header, and dialog tags", category: "Markup" },
-            { name: "CSS3 Grid & Flexbox", role: "Responsive multi-column layouts adapting smoothly from mobile to desktop", category: "Styling" },
-            { name: "JavaScript (ES6)", role: "Event listeners, array methods (filter, map, reduce), and cart state", category: "Logic" },
+          heading: "Business Problem & Dual Solution",
+          subheading: "FOLIO 04 • CONTEXT & SOLUTION",
+          paragraphs: [
+            "A garment business needs more than static product photos—customers must discover items, inspect sizes/colours/pricing, and ask about availability. Previously, browser-local storage prevented shared updates across devices, reliable enquiry management, and production-safe admin login.",
           ],
-          metrics: [
-            { label: "External Dependencies", value: "0", context: "Built entirely on native web APIs" },
-            { label: "Browser Compatibility", value: "Universal", context: "Runs on all standard modern mobile & desktop browsers" },
-            { label: "Cart Persistence", value: "Real-Time", context: "Calculates sub-totals and order summaries synchronously" },
+          bulletList: [
+            "Digital catalogue: images, categories, sizes, colours, retail/wholesale/quote pricing.",
+            "Simple communication: direct WhatsApp ordering without account or checkout friction.",
+            "Enquiry management: capture, filter, update status, internal notes & CSV export.",
+            "Independent CMS: manage products, drafts, banners, contact info & SEO without code edits.",
           ],
+          secondaryKeyPoints: [
+            { label: "A. Public Storefront", text: "Homepage banners, featured items, search/filter/sort catalogue, product details, wishlist, about/contact, and WhatsApp links." },
+            { label: "B. Admin Workspace", text: "Supabase Auth sign-in/recovery, dashboard, product publish/draft states, galleries, categories, enquiries & store settings." },
+          ],
+          callout: {
+            label: "DESIGN PRINCIPLE",
+            text: "Keep the customer journey straightforward: Discover → Explore → Select → Enquire → Communicate.",
+            tone: "info",
+          },
         },
       },
       {
         pageNumber: 5,
         chapterNumber: "05",
-        chapterTitle: "User Experience & Shopping Flow",
+        chapterTitle: "Customer Journey & WhatsApp Flow",
         content: {
-          heading: "Interactive Shopping Experience",
-          subheading: "USER EXPERIENCE FEATURES",
+          heading: "WhatsApp Enquiry Workflow",
+          subheading: "FOLIO 05 • CUSTOMER JOURNEY",
+          image: {
+            src: "/assets/projects/sri-sai-customer-flow.jpg",
+            alt: "Horizontal flowchart showing the Sri Sai Garments customer journey: 1. Discover, 2. Explore, 3. Select, 4. Save Enquiry in PostgreSQL, 5. WhatsApp Direct Business Chat",
+            caption: "• Fig. 5.1 — Persistence-First WhatsApp Enquiry Workflow",
+            gamut: "WORKFLOW FLOWCHART",
+          },
           paragraphs: [
-            "Designed with modern aesthetic principles: clean card shadows, high-contrast product typography, and focused checkout modals.",
+            "Instead of a complex online payment and checkout pipeline, WhatsApp serves as the primary communication channel—letting the business clarify availability, sizes, colours, quantities, and pricing directly.",
           ],
-          keyPoints: [
-            { label: "Catalogue Navigation", text: "Instant switching between apparel categories with zero lag." },
-            { label: "Dynamic Cart Counter", text: "Header badge increments and updates sub-total on every add-to-cart action." },
-            { label: "Detail Modal Overlays", text: "Modal dialogue allows inspecting item details and sizing without leaving page flow." },
-            { label: "Responsive Checkout Summary", text: "Clear overview of selected items, itemized quantities, and order finalization." },
+          architectureSteps: [
+            { step: "Steps 1–3: Discover & Select", detail: "Visitor browses the catalogue, inspects product details/options, and prepares their requirements.", tag: "UI" },
+            { step: "Steps 4–5: Validate & Persist", detail: "Contact details and enquiry requirements are saved to PostgreSQL before triggering any handoff.", tag: "DB" },
+            { step: "Step 6: WhatsApp Handoff", detail: "Only after successful persistence does the app open WhatsApp; failures report real errors instead of fake success.", tag: "CHAT" },
           ],
+          callout: {
+            label: "BUSINESS VALUE",
+            text: "Supports online product discovery while preserving a direct communication workflow the business can manage immediately.",
+            tone: "success",
+          },
         },
       },
       {
         pageNumber: 6,
         chapterNumber: "06",
-        chapterTitle: "Results, Verification & Repository",
+        chapterTitle: "Technical Architecture & Stack",
         content: {
-          heading: "Project Verification & Repository",
-          subheading: "SOURCE CODE ACCESS",
-          paragraphs: [
-            "The project is open source and hosted for review on GitHub as part of Internet & Web Programming coursework.",
+          heading: "System Architecture & Tech Stack",
+          subheading: "FOLIO 06 • ARCHITECTURE",
+          image: {
+            src: "/assets/projects/sri-sai-architecture.jpg",
+            alt: "System architecture diagram showing Customer/Admin connecting to React 19 Web Application (Public Storefront & Admin Workspace), Supabase Backend (PostgreSQL, Auth, Storage), and WhatsApp Communication",
+            caption: "• Fig. 5.2 — React 19 + Supabase Full-Stack Architecture",
+            gamut: "ARCHITECTURE PLATE",
+          },
+          table: {
+            headers: ["Layer", "Technology", "Purpose"],
+            rows: [
+              ["Frontend / UI", "React 19, Router 7, Lucide", "Components, navigation & icons"],
+              ["Styling / Build", "Tailwind CSS 4, Vite 8", "Responsive UI & fast builds"],
+              ["Auth / Data", "Supabase Auth & PostgREST", "Admin sessions & API ops"],
+              ["DB / Media", "PostgreSQL & Storage", "Central data & product images"],
+              ["Host / Chat", "Vercel & WhatsApp links", "Deployment & customer chat"],
+            ],
+          },
+        },
+      },
+      {
+        pageNumber: 7,
+        chapterNumber: "07–08",
+        chapterTitle: "Database Design & Security",
+        content: {
+          heading: "Relational Schema & RLS Security",
+          subheading: "FOLIO 07 • DATA & ACCESS CONTROL",
+          table: {
+            headers: ["Entity", "Responsibility"],
+            rows: [
+              ["admin_profiles", "Maps authenticated users to admin privileges"],
+              ["categories", "Product categories and subcategories"],
+              ["products", "Pricing (retail/wholesale/quote), sizes, colours & state"],
+              ["enquiries", "Customer requests, processing status & notes"],
+              ["banners", "Homepage promotional content"],
+              ["store_settings", "Contact info, social links & SEO settings"],
+            ],
+          },
+          keyPoints: [
+            { label: "Supabase Auth & Recovery", text: "Replaces demo login with email/password authentication, persistent sessions, admin profile verification, and password recovery." },
+            { label: "Row Level Security (RLS)", text: "Public visitors read published products/categories and submit validated enquiries—but cannot read private enquiries or internal notes." },
+            { label: "Storage Bucket Boundary", text: "Public reads allow fast storefront media delivery; uploads, updates, and deletions require administrator authorization." },
           ],
+          callout: {
+            label: "FLEXIBLE CATALOGUE MODEL",
+            text: "Supports available, unavailable, and preorder states alongside retail, wholesale, and quotation-based pricing.",
+            tone: "info",
+          },
+        },
+      },
+      {
+        pageNumber: 8,
+        chapterNumber: "09–11",
+        chapterTitle: "Decisions, Challenges & Checks",
+        content: {
+          heading: "Trade-offs, Challenges & Validation",
+          subheading: "FOLIO 08 • ENGINEERING DECISIONS",
+          secondaryKeyPoints: [
+            { label: "Catalogue vs Checkout", text: "WhatsApp avoids payment gateway & fulfilment overhead; trade-off is no online payment or automated checkout." },
+            { label: "Supabase vs Custom API", text: "Unifies Auth, Postgres & Storage in one managed platform; trade-off is Supabase config & plan limits." },
+            { label: "Centralized Persistence", text: "Shared Postgres replaces local storage; clearly labeled local preview fallback remains for dev." },
+            { label: "DB-Level Authorization", text: "RLS enforces security independently of UI routes; policies require careful setup & verification." },
+          ],
+          keyPoints: [
+            { label: "Key Challenges Solved", text: "Service modules cleanly replaced local storage (productService, enquiryService, storeService); customer PII is protected via insert-only public RLS; product images use admin-gated Storage." },
+            { label: "Validation & Testing Note", text: "Verified npm run lint, build, preview, Supabase Auth health, and public category query. Automated unit/E2E suites are not yet checked in—manual release checks cover auth, CRUD, privacy, CSV export, WhatsApp & mobile." },
+          ],
+        },
+      },
+      {
+        pageNumber: 9,
+        chapterNumber: "12–16",
+        chapterTitle: "Outcomes, Scope & Roadmap",
+        content: {
+          heading: "Outcomes, Scope, Roadmap & Refs",
+          subheading: "FOLIO 09 • DELIVERY & HORIZON",
           metrics: [
-            { label: "Repository Status", value: "PUBLIC", context: "Available for source code inspection on GitHub" },
-            { label: "Discipline", value: "Frontend Engineering", context: "Exemplifies clean DOM manipulation fundamentals" },
+            { label: "Engagement", value: "Paid", context: "Freelance client delivery" },
+            { label: "DB Entities", value: "6", context: "RLS-protected tables" },
+            { label: "Hosting", value: "Vercel", context: "Live production app" },
+          ],
+          keyPoints: [
+            { label: "Scope Boundaries", text: "Catalogue & enquiry commerce only—no online payments, order fulfilment, customer accounts, inventory sync, shipping tracking, analytics, or custom CAPTCHA/IP rate limiting yet." },
+            { label: "4-Phase Future Roadmap", text: "1. Discovery & confirmation UX • 2. Stock, orders & conversion tracking • 3. Payment/shipping/accounts • 4. Popularity, enquiry & sales BI." },
+            { label: "Core Lesson", text: "The right solution isn't the largest stack—it's the one that solves real operational needs while staying maintainable and affordable." },
+          ],
+          bulletList: [
+            "src/App.jsx • src/context/AuthContext.jsx • src/utils/whatsapp.js",
+            "src/services/{product,enquiry,store}Service.js • supabase/migrations/…schema.sql",
           ],
           links: [
-            { label: "Inspect Source Code (GitHub)", url: "https://github.com/P-PRAKASH-01/IWP", type: "github" },
+            { label: "Live Storefront", url: "https://sri-sai-garments.vercel.app", type: "live" },
+            { label: "GitHub Repository", url: "https://github.com/P-PRAKASH-01/Sri-Sai-Garments", type: "github" },
           ],
         },
       },
     ],
     specimen: {
-      folioLeft: "FOLIO 10 • SPECIMEN PLATE",
-      artifactTitle: "ARTIFACT 05 // MINIMALIST COMMERCE SPECIMEN",
+      folioLeft: "FOLIO 02 • SPECIMEN PLATE",
+      artifactTitle: "ARTIFACT 05 // SRI SAI GARMENTS STOREFRONT",
       paperType: "160 GSM Archival\nCOLD PRESSED LINEN",
       image: "/assets/projects/specimen-garments.jpg",
-      figureCaption: "• Fig. 5.1 — Editorial Lookbook & Apparel Pipeline",
-      gamut: "NEUTRAL • MONOCHROME DCI-P3",
-      quote: "“Simplicity in retail is the ultimate luxury: letting the craftsmanship command attention.”",
-      quoteSource: "— Atelier Minimalist Manifesto, Volume V: Monochromatic Form",
+      figureCaption: "• Fig. 5.0 — Mobile Garment Catalogue & WhatsApp Enquiry UI",
+      gamut: "CHARCOAL • ROSE DCI-P3",
+      quote:
+        "“The right solution is the one that solves the actual operational problem while remaining understandable, maintainable, and affordable for the client.”",
+      quoteSource: "— Sri Sai Garments Case Study • Key Engineering Lesson",
       chromatics: [
-        { name: "Charcoal", hex: "#1E1E24" },
-        { name: "Ecru Wool", hex: "#D9D2C9" },
-        { name: "Cold Linen", hex: "#F7F5F0" },
+        { name: "Charcoal", hex: "#18181B" },
+        { name: "Rose Crimson", hex: "#F43F5E" },
+        { name: "Warm Linen", hex: "#FBF9F5" },
       ],
-      editionStamp: "ED. 01 / 2024",
-      badge: "COMMERCE ARCHITECTURE",
+      editionStamp: "DELIVERED / 2026",
+      badge: "FREELANCE • RETAIL",
       badgeBg: "#4A463F",
       badgeText: "#FFFFFF",
-      folioRight: "FOLIO 11 • MONOGRAPH",
-      phase: "FRONTEND ENGINEERING • PHASE I",
-      monographTitle: "Editorial High-Throughput Commerce",
-      role: { title: "Frontend Engineer", subtitle: "Responsive Catalog & Checkout" },
-      cycle: { duration: "2 Months", subtitle: "Prototype to Deploy" },
-      metric: { value: "100%", label: "Fluid Responsive Viewport" },
-      dropCap: "M",
+      folioRight: "FOLIO 03 • EXECUTIVE SUMMARY",
+      phase: "SECTION 01 • EXECUTIVE OVERVIEW",
+      monographTitle: "Sri Sai Garments: Digital Storefront",
+      role: { title: "Full-Stack Dev", subtitle: "Freelance Client Project" },
+      cycle: { duration: "Completed", subtitle: "Delivered & Live" },
+      metric: { value: "RLS + WA", label: "Supabase & WhatsApp" },
+      dropCap: "S",
       monographParagraphs: [
-        "odern e-commerce storefronts are all too often polluted by flashing banners, intrusive popups, and visual noise that detract from product appreciation. This garments storefront was engineered as an editorial digital monograph, treating apparel collections with the visual restraint of a physical fashion periodical.",
-        "Built with clean semantic markup, fluid typography scales, and modular cart interaction, the interface ensures frictionless navigation across desktop and mobile viewports. Every layout grid emphasizes whitespace, allowing material textures and garment silhouettes to shine.",
+        "ri Sai Garments is a paid freelance client project built to bring a garment business's clothing catalogue online while keeping purchasing and enquiries simple and familiar. Instead of imposing a heavy checkout system, it adopts a catalogue-first workflow where customers explore products, review available details, and reach out directly via WhatsApp.",
+        "Behind the public storefront sits a protected administrator workspace powered by Supabase Auth, PostgreSQL with Row Level Security, and Supabase Storage. Authorized staff manage products, categories, galleries, homepage banners, store settings, and customer enquiries independently without editing source code.",
+        "The result is a lightweight, responsive storefront with centralized data persistence, a maintainable React 19 + Vite 8 codebase, and a practical business-management workflow deployed live on Vercel.",
       ],
-      tags: ["HTML5 / ES6+", "CSS3 Grid", "Responsive Catalog", "Modular Basket"],
-      readingDuration: "5 min reading duration",
+      tags: ["React 19", "Supabase RLS", "WhatsApp Flow", "Admin CMS"],
+      readingDuration: "6 min reading duration",
     },
   },
   {
