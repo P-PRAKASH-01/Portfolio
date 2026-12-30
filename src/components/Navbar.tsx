@@ -1,20 +1,22 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { motion } from "motion/react";
+import { motion, useScroll, useReducedMotion } from "motion/react";
 import { Sun, Moon, Menu, X, ArrowUpRight } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 
 const NAV_ITEMS = [
   { num: "01", label: "Overview", href: "#home" },
-  { num: "02", label: "Experience", href: "#experience" },
-  { num: "03", label: "Credentials", href: "#certificates" },
-  { num: "04", label: "Work", href: "#projects" },
+  { num: "02", label: "Work", href: "#projects" },
+  { num: "03", label: "Experience", href: "#experience" },
+  { num: "04", label: "Credentials", href: "#certificates" },
   { num: "05", label: "Capabilities", href: "#skills" },
   { num: "06", label: "Contact", href: "#contact" },
 ];
 
 export function Navbar() {
+  const { scrollYProgress } = useScroll();
+  const reduceMotion = useReducedMotion();
   const { theme, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
@@ -52,11 +54,12 @@ export function Navbar() {
 
   return (
     <motion.header
-      initial={{ y: -24, opacity: 0 }}
+      initial={reduceMotion ? false : { y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className="fixed w-full z-50 top-0 fieldnote-nav transition-colors duration-200"
     >
+      <motion.div aria-hidden="true" style={{ scaleX: scrollYProgress }} className="studio-scroll-progress" />
       <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo / Editorial Monogram */}
@@ -72,7 +75,7 @@ export function Navbar() {
                 Prakash P.
               </span>
               <span className="text-[10px] font-mono tracking-[0.14em] text-[#6B7080] dark:text-[#777984] uppercase">
-                UI/UX &bull; AIML
+                Creative developer
               </span>
             </div>
           </a>

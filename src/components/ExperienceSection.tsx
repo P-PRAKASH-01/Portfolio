@@ -91,7 +91,7 @@ export function ExperienceSection() {
         {/* Section Header */}
         <div className="mb-20 sm:mb-24 lg:mb-28">
           <div className="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#EA580C] dark:text-[#FF7018]">
-            <span>02</span>
+            <span>03</span>
             <span className="h-px w-8 bg-[#FF7018]/70" />
             <span>Trajectory</span>
           </div>

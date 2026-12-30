@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./studio.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { GlobalBackground } from "@/components/GlobalBackground";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://prakash--portfolio.vercel.app"),
@@ -26,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth dark" suppressHydrationWarning>
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -40,7 +40,6 @@ export default function RootLayout({
         className="font-sans bg-[#F6F2EA] dark:bg-[#090A10] text-[#14161F] dark:text-[#FFFFFF] antialiased selection:bg-[#FF7018] selection:text-white min-h-screen relative"
       >
         <ThemeProvider>
-          <GlobalBackground />
           <div className="relative z-10">{children}</div>
         </ThemeProvider>
       </body>

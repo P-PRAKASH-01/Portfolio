@@ -32,7 +32,7 @@ export function CertificatesSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
             <div className="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#EA580C] dark:text-[#FF7018]">
-              <span>03</span>
+              <span>04</span>
               <span className="h-px w-8 bg-[#FF7018]/70" />
               <span>Credentials</span>
             </div>
