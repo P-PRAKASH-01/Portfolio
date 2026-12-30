@@ -1,190 +1,103 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { motion, useScroll, useReducedMotion } from "motion/react";
-import { Sun, Moon, Menu, X, ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion, useScroll } from "motion/react";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 
-const NAV_ITEMS = [
-  { num: "01", label: "Overview", href: "#home" },
-  { num: "02", label: "Work", href: "#projects" },
-  { num: "03", label: "Experience", href: "#experience" },
-  { num: "04", label: "Credentials", href: "#certificates" },
-  { num: "05", label: "Capabilities", href: "#skills" },
-  { num: "06", label: "Contact", href: "#contact" },
+const items = [
+  { label: "Overview", id: "home" },
+  { label: "Work", id: "projects" },
+  { label: "Experience", id: "experience" },
+  { label: "Credentials", id: "certificates" },
+  { label: "Capabilities", id: "skills" },
 ];
 
 export function Navbar() {
-  const { scrollYProgress } = useScroll();
-  const reduceMotion = useReducedMotion();
   const { theme, toggleTheme } = useTheme();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+  const { scrollYProgress } = useScroll();
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState("home");
+  const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const sections = document.querySelectorAll<HTMLElement>("section[id]");
-      const scrollPosition = window.scrollY + 140;
-
-      sections.forEach((section) => {
-        const top = section.offsetTop;
-        const height = section.offsetHeight;
-        const id = section.getAttribute("id") || "";
-
-        if (scrollPosition >= top && scrollPosition < top + height) {
-          setActiveSection(id);
-        }
-      });
+    let frame = 0;
+    const update = () => {
+      let current = "home";
+      for (const id of [...items.map(item => item.id), "contact"]) {
+        const element = document.getElementById(id);
+        if (element && element.getBoundingClientRect().top <= 150) current = id;
+      }
+      setActive(current);
+      frame = 0;
     };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
-  // Close mobile menu on ESC
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && mobileMenuOpen) {
-        setMobileMenuOpen(false);
-      }
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { setOpen(false); menuButton.current?.focus(); }
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [mobileMenuOpen]);
+    const onPointer = (event: PointerEvent) => {
+      if (!header.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const desktop = window.matchMedia("(min-width: 1100px)");
+    const onResize = () => { if (desktop.matches) setOpen(false); };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer);
+    desktop.addEventListener("change", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer);
+      desktop.removeEventListener("change", onResize);
+    };
+  }, [open]);
 
+  const themeButton = <button type="button" className="studio-nav-icon" onClick={toggleTheme}
+    aria-label={theme === "dark" ? "Switch to daylight scene" : "Switch to dusk scene"}>
+    {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+  </button>;
   return (
-    <motion.header
-      initial={reduceMotion ? false : { y: -24, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed w-full z-50 top-0 fieldnote-nav transition-colors duration-200"
-    >
-      <motion.div aria-hidden="true" style={{ scaleX: scrollYProgress }} className="studio-scroll-progress" />
-      <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20">
-          {/* Logo / Editorial Monogram */}
-          <a
-            href="#home"
-            className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7018] rounded-lg p-1"
-          >
-            <div className="w-9 h-9 rounded-md bg-[#FFFDF9] dark:bg-[#15161D] text-[#14161F] dark:text-white flex items-center justify-center font-serif italic font-semibold text-lg border border-[#14161F]/15 dark:border-white/15 transition-all duration-300 group-hover:scale-105 group-hover:border-[#FF7018]/60 shadow-xs">
-              P<span className="text-[#FF7018]">.</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-semibold text-sm tracking-tight text-[#14161F] dark:text-white">
-                Prakash P.
-              </span>
-              <span className="text-[10px] font-mono tracking-[0.14em] text-[#6B7080] dark:text-[#777984] uppercase">
-                Creative developer
-              </span>
-            </div>
-          </a>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-6" aria-label="Main Navigation">
-            <div className="flex items-center gap-1 text-xs font-medium">
-              {NAV_ITEMS.map((item) => {
-                const isActive = activeSection === item.href.replace("#", "");
-                return (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    className={`relative px-3 py-1.5 rounded-md transition-colors duration-200 ${
-                      isActive
-                        ? "text-[#14161F] dark:text-white font-semibold"
-                        : "text-[#474B59] dark:text-[#B5B5BE] hover:text-[#14161F] dark:hover:text-white"
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="nav-active-pill"
-                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                        className="absolute inset-0 rounded-md bg-[#14161F]/[0.06] dark:bg-white/[0.07] border border-[#FF7018]/45 -z-10"
-                      />
-                    )}
-                    <span>{item.label}</span>
-                  </a>
-                );
-              })}
-            </div>
-
-            <div className="h-4 w-px bg-[#14161F]/15 dark:bg-white/10" aria-hidden="true" />
-
-            {/* Theme Toggle */}
-            <button
-              onClick={toggleTheme}
-              className="w-9 h-9 rounded-md border border-[#14161F]/15 dark:border-white/10 hover:border-[#FF7018]/50 bg-[#FFFDF9] dark:bg-[#15161D] flex items-center justify-center text-[#474B59] dark:text-[#B5B5BE] hover:text-[#14161F] dark:hover:text-white transition-colors cursor-pointer"
-              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            >
-              {theme === "dark" ? (
-                <Sun className="w-4 h-4 text-[#FF7018]" />
-              ) : (
-                <Moon className="w-4 h-4 text-slate-600" />
-              )}
-            </button>
-
-            {/* Let's Talk CTA */}
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#FF7018] hover:bg-[#EA5E08] text-white text-xs font-semibold tracking-wide transition-all shadow-[0_0_18px_rgba(255,112,24,0.28)] transform hover:scale-[1.02] active:scale-[0.98]"
-            >
-              <span>Let&apos;s Talk</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-white" />
-            </a>
-          </nav>
-
-          {/* Mobile & Tablet Actions */}
-          <div className="flex lg:hidden items-center gap-2">
-            <button
-              onClick={toggleTheme}
-              className="w-9 h-9 rounded-md border border-slate-200 dark:border-white/10 bg-white dark:bg-[#12141D] flex items-center justify-center text-slate-600 dark:text-slate-400"
-              aria-label="Toggle theme"
-            >
-              {theme === "dark" ? (
-                <Sun className="w-4 h-4 text-amber-400" />
-              ) : (
-                <Moon className="w-4 h-4 text-slate-600" />
-              )}
-            </button>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="w-9 h-9 rounded-md border border-slate-200 dark:border-white/10 bg-white dark:bg-[#12141D] flex items-center justify-center text-slate-600 dark:text-slate-400"
-              aria-label="Toggle navigation menu"
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
+    <header ref={header} className="studio-nav">
+      <div className="studio-nav-bar">
+        <a href="#home" className="studio-brand" onClick={() => setOpen(false)} aria-label="Prakash P., home">
+          <span className="studio-brand-mark">P<span>.</span></span>
+          <span className="studio-brand-name">Prakash P.<small>Creative developer</small></span>
+        </a>
+        <nav className="studio-desktop-links" aria-label="Main navigation">
+          {items.map(item => <a key={item.id} href={"#" + item.id} aria-current={active === item.id ? "location" : undefined}>{item.label}</a>)}
+        </nav>
+        <div className="studio-nav-actions">
+          {themeButton}
+          <a className="studio-nav-contact" href="#contact" aria-current={active === "contact" ? "location" : undefined}>Let’s talk <ArrowUpRight size={16} /></a>
+          <button ref={menuButton} type="button" className="studio-nav-icon studio-menu-toggle" onClick={() => setOpen(!open)}
+            aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mobile-navigation">
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </div>
-
-      {/* Mobile & Tablet Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-[#14161F]/10 dark:border-white/10 bg-[#F6F2EA] dark:bg-[#090A10] px-4 pt-3 pb-6 shadow-2xl animate-fade-in">
-          <nav className="flex flex-col space-y-1 font-mono text-sm" aria-label="Mobile Navigation">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2.5 rounded-md text-[#474B59] dark:text-[#B5B5BE] hover:text-[#14161F] dark:hover:text-white hover:bg-[#14161F]/5 dark:hover:bg-white/5 flex items-center justify-between"
-              >
-                <span>{item.label}</span>
-                <span className="text-xs text-[#6B7080] dark:text-[#777984]">{item.num}</span>
-              </a>
-            ))}
-            <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="mt-4 px-3 py-3 rounded-md bg-[#FF7018] hover:bg-[#EA5E08] text-white text-xs font-semibold text-center flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(255,112,24,0.35)]"
-            >
-              <span>Let&apos;s Talk</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-          </nav>
-        </div>
-      )}
-    </motion.header>
+      <motion.div className="studio-nav-progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
+      <AnimatePresence>
+        {open && <motion.nav id="mobile-navigation" className="studio-mobile-links" aria-label="Mobile navigation"
+          initial={reduce ? false : { opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }} transition={{ duration: .18 }}>
+          {[...items, { label: "Contact", id: "contact" }].map((item, index) =>
+            <a key={item.id} href={"#" + item.id} onClick={() => setOpen(false)} aria-current={active === item.id ? "location" : undefined}>
+              <span>{item.label}</span><small>{String(index + 1).padStart(2, "0")}</small>
+            </a>)}
+        </motion.nav>}
+      </AnimatePresence>
+    </header>
   );
 }

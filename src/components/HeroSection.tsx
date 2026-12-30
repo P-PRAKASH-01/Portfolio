@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowUpRight, Code2, Cpu, Layers3 } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolio";
+import { HangingBadge } from "./HangingBadge";
 
 const disciplines = [
   { name: "Web engineering", line: "the web.", description: "Full-stack experiences built with thoughtful interfaces and reliable architecture.", icon: Code2 },
@@ -18,6 +18,7 @@ export function HeroSection() {
   const discipline = disciplines[active];
   return (
     <section id="home" className="studio-hero">
+      <div className="hero-landscape" aria-hidden="true" />
       <div className="studio-hero-inner">
         <div className="studio-copy">
           <div className="studio-kicker"><span className="studio-dot" /> Available for work <span className="studio-kicker-divider" /> Coimbatore, India</div>
@@ -39,16 +40,7 @@ export function HeroSection() {
             <a className="studio-secondary" href={PERSONAL_INFO.resumePath} target="_blank" rel="noreferrer">View resume <ArrowUpRight size={16} /></a>
           </div>
         </div>
-        <div className="portrait-stage" aria-label="Portrait of Prakash P.">
-          <div className="portrait-grid" aria-hidden="true" />
-          <div className="portrait-orbit orbit-one" aria-hidden="true" />
-          <div className="portrait-orbit orbit-two" aria-hidden="true" />
-          <div className="portrait-frame">
-            <Image src={PERSONAL_INFO.profileImage} alt="Prakash P." fill priority sizes="(max-width: 800px) 80vw, 390px" />
-          </div>
-          <div className="portrait-index" aria-hidden="true"><span>FIG. 01</span><span>PR / 26</span></div>
-          <div className="portrait-caption"><span className="studio-dot" /> Design + Engineering</div>
-        </div>
+        <HangingBadge />
       </div>
       <div className="studio-hero-bottom"><a href="#projects"><ArrowDown size={15} /> Scroll to work</a><span>Portfolio / 2026</span></div>
     </section>

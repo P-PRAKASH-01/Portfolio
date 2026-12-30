@@ -16,8 +16,10 @@ export default function Home() {
       <ExperienceSection />
       <CertificatesSection />
       <SkillsSection />
-      <ContactSection />
-      <Footer />
+      <div className="dark closing-landscape">
+        <ContactSection />
+        <Footer />
+      </div>
     </main>
   );
 }
