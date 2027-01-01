@@ -1075,16 +1075,17 @@ export const PROJECT_BOOKS: ProjectBook[] = [
   {
     id: "cafe-shop",
     volumeNumber: "VOL. 06",
-    name: "Cafe Shop",
+    name: "Cafe Shop — Brew Haven",
     category: "Web Engineering",
-    tagline: "Artisan Coffeehouse Storefront & Interactive Menu Experience",
-    edition: "FIRST EDITION // WEB APPLICATION",
+    tagline: "Full-Stack Cafe Ordering & Management Platform",
+    edition: "FULL-STACK PLATFORM // REPOSITORY STUDY",
     description:
-      "A responsive cafe and specialty coffee web application featuring curated menu categories, warm editorial branding, and an interactive ordering storefront.",
-    tech: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
+      "A full-stack cafe platform combining product discovery, dual-path cart and wishlist management, customer accounts, order and reservation workflows, and an admin workspace across React, TypeScript, Express, and MongoDB.",
+    tech: ["React", "TypeScript", "Vite", "Node.js", "Express", "MongoDB"],
     image: "/assets/projects/specimen-cafeshop.jpg",
     github: "https://github.com/P-PRAKASH-01/Cafe-shop",
     live: "none",
+    useRichPages: true,
     theme: {
       coverBg: "#2C1810",
       coverGradient: "linear-gradient(135deg, #2C1810 0%, #4A2818 100%)",
@@ -1097,110 +1098,163 @@ export const PROJECT_BOOKS: ProjectBook[] = [
     },
     summary: {
       problem:
-        "Local specialty coffeehouses often rely on static PDF menus or generic templates that fail to convey warmth, craft, and effortless browsing on mobile.",
+        "Static cafe menus leave browsing, accounts, carts, reservations, and store management disconnected across separate pages instead of one cohesive application.",
       solution:
-        "Cafe Shop delivers an inviting, fast-loading web storefront with structured beverage categories, visual menu cards, and responsive navigation.",
+        "A connected React + TypeScript storefront and Node.js/Express backend backed by MongoDB and Mongoose, uniting customer workflows with protected administrative routes.",
       architecture:
-        "Lightweight client-side architecture using semantic HTML5, modular CSS3 layout grids, and vanilla JavaScript for interactive menu browsing and cart state.",
+        "Separated workspace architecture: React + Vite frontend with four shared Context providers communicates over Axios with modular Express API routes, JWT/bcryptjs middleware, and 11 Mongoose models.",
       implementation:
-        "Crafted custom warm espresso and cream color tokens, responsive grid breakpoints, and smooth UI transitions tailored for quick mobile ordering.",
+        "Includes dual-path carts (guest localStorage and authenticated API), wishlist toggle, rich product metadata, reservation records, admin CRUD modules, and Stripe SDK integration with simulated checkout behavior.",
       outcomes:
-        "Clean, dependency-free storefront published on GitHub with sub-second page rendering across desktop and mobile viewports.",
+        "Repository-level full-stack implementation connecting customer, ordering, reservation, and admin domains—clearly separating working code structure from unverified production claims (mock OAuth, simulated Stripe, random table assignment).",
     },
     pages: [
       {
-        pageNumber: 1,
-        chapterNumber: "01",
-        chapterTitle: "Project Identity & Cover",
-        content: {
-          heading: "Cafe Shop: Specialty Coffee Storefront",
-          subheading: "WEB ENGINEERING // VOLUME 06",
-          abstract:
-            "Cafe Shop pairs warm hospitality aesthetics with crisp frontend engineering—offering an intuitive digital menu and ordering experience for artisan coffee lovers.",
-          keyPoints: [
-            { label: "Repository", text: "P-PRAKASH-01/Cafe-shop" },
-            { label: "Core Stack", text: "HTML5 · CSS3 · JavaScript · Responsive UI" },
-          ],
-        },
-      },
-      {
-        pageNumber: 2,
-        chapterNumber: "02",
-        chapterTitle: "Design & Brand Context",
-        content: {
-          heading: "Warm Editorial Hospitality on the Web",
-          subheading: "UX & VISUAL DIRECTION",
-          paragraphs: [
-            "Specialty coffee culture thrives on atmosphere, craft, and tactile warmth. Cafe Shop translates that physical coffeehouse feeling into a clean browser experience.",
-            "Menu items, roast notes, and pricing are organized into scannable visual cards so visitors can browse drinks and pastries effortlessly on any screen.",
-          ],
-          keyPoints: [
-            { label: "Visual System", text: "Espresso brown, warm cream, and amber accent palette" },
-            { label: "Mobile Experience", text: "Touch-friendly category navigation and fluid card grids" },
-          ],
-        },
-      },
-      {
-        pageNumber: 3,
-        chapterNumber: "03",
-        chapterTitle: "Frontend Architecture",
-        content: {
-          heading: "Lightweight Semantic Architecture",
-          subheading: "SYSTEM STRUCTURE",
-          paragraphs: [
-            "Built without heavy framework overhead so pages render instantaneously on mobile connections.",
-          ],
-          architectureSteps: [
-            { step: "Semantic Layout", detail: "Structured HTML5 sections for hero, featured brews, menu catalogue, and contact.", tag: "MARKUP" },
-            { step: "Responsive Grid", detail: "CSS3 Flexbox and Grid layouts adapting seamlessly from phone to widescreen.", tag: "STYLING" },
-            { step: "Interactive Controls", detail: "Vanilla JavaScript powers menu filtering, selection states, and UI interactions.", tag: "LOGIC" },
-          ],
-        },
-      },
-      {
         pageNumber: 4,
-        chapterNumber: "04",
-        chapterTitle: "Technology Stack",
+        chapterNumber: "02",
+        chapterTitle: "Application Architecture & Stack",
         content: {
-          heading: "Core Web Technologies",
-          subheading: "IMPLEMENTATION DETAILS",
-          techStackDetailed: [
-            { name: "HTML5", role: "Accessible semantic document landmarks and structured product sections", category: "Markup" },
-            { name: "CSS3", role: "Custom typography hierarchy, warm espresso palette, and responsive grids", category: "Styling" },
-            { name: "JavaScript", role: "Interactive menu controls and dynamic client-side storefront behavior", category: "Runtime" },
+          heading: "Separated Frontend, API & Data Layers",
+          subheading: "FOLIO 04 • ARCHITECTURE & STACK",
+          image: {
+            src: "/assets/projects/cafe-shop-architecture.jpg",
+            alt: "Brew Haven system architecture diagram showing Customer/Admin connecting to React + TypeScript frontend with Context providers, Express API with JWT/bcryptjs and Stripe SDK, and MongoDB via 11 Mongoose models",
+            caption: "• Fig. 6.1 — Brew Haven Full-Stack Layered Architecture",
+            gamut: "ARCHIVAL PLATE",
+          },
+          paragraphs: [
+            "Shared client state is composed via AuthContext, CartContext, WishlistContext, and ThemeContext—communicating through Axios with modular Express routes backed by MongoDB and Mongoose.",
           ],
-          metrics: [
-            { label: "Runtime Dependencies", value: "0", context: "Zero external bundle bloat" },
-            { label: "Viewport Support", value: "100%", context: "Fluid mobile, tablet, and desktop layouts" },
-          ],
+          table: {
+            headers: ["Layer", "Technologies"],
+            rows: [
+              ["Frontend / UI", "React, TypeScript, Vite, Tailwind CSS, React Router"],
+              ["UI Utilities / HTTP", "Lucide React, Framer Motion, Axios"],
+              ["Backend / API", "Node.js, Express, TypeScript (modular routes)"],
+              ["Database / Auth", "MongoDB, Mongoose (11 models), JWT, bcryptjs"],
+              ["Payment SDK", "Stripe SDK (currently simulated checkout flow)"],
+            ],
+          },
         },
       },
       {
         pageNumber: 5,
-        chapterNumber: "05",
-        chapterTitle: "Storefront Features",
+        chapterNumber: "03",
+        chapterTitle: "Customer Experience & Workflow",
         content: {
-          heading: "Key Storefront Highlights",
-          subheading: "IMPLEMENTED WORKFLOWS",
-          paragraphs: [
-            "Designed to showcase signature beverages alongside clean ordering and contact pathways.",
-          ],
+          heading: "Product Discovery to Account Workflows",
+          subheading: "FOLIO 05 • CUSTOMER JOURNEY",
+          image: {
+            src: "/assets/projects/cafe-shop-customer-flow.jpg",
+            alt: "Horizontal workflow diagram showing 01 Discover, 02 Customize & Cart, 03 Checkout & Order, 04 Reserve Table, and 05 Manage in Admin Workspace",
+            caption: "• Fig. 6.2 — End-to-End Customer & Order Workflow",
+            gamut: "WORKFLOW PLATE",
+          },
           keyPoints: [
-            { label: "Curated Menu", text: "Categorized espresso, cold brew, and bakery selections with clear pricing." },
-            { label: "Responsive Cards", text: "Balanced photography and typography across all viewport widths." },
-            { label: "Brand Cohesion", text: "Consistent warm coffeehouse tones and accessible contrast." },
+            { label: "Storefront & Menu", text: "Search, category filtering, sorting, and detail pages with availability, veg status, prep time, calories, customizations, and nutrition." },
+            { label: "Dual-Path Shopping Cart", text: "Supports item quantities and customizations (size, sweetener, milk, extras) via guest localStorage or authenticated Express cart APIs." },
+            { label: "Wishlist & Accounts", text: "Authenticated wishlist retrieval/toggle plus profile, account routes, bcryptjs password hashing, and JWT auth middleware." },
           ],
+          callout: {
+            label: "DESIGN OBJECTIVE",
+            text: "Connect discovery, cart, wishlist, and account flows through shared frontend context providers and persistent Mongoose models.",
+            tone: "info",
+          },
         },
       },
       {
         pageNumber: 6,
-        chapterNumber: "06",
-        chapterTitle: "Summary & Links",
+        chapterNumber: "04",
+        chapterTitle: "Ordering & Table Reservations",
         content: {
-          heading: "Repository Overview",
-          subheading: "SOURCE & DEPLOYMENT",
-          paragraphs: [
-            "Cafe Shop demonstrates clean frontend fundamentals—combining visual storytelling with lightweight, maintainable web code.",
+          heading: "Order Workflow & Reservation Records",
+          subheading: "FOLIO 06 • CAFE OPERATIONS",
+          architectureSteps: [
+            { step: "Checkout → Order Record", detail: "Frontend checkout collects order details and communicates with dedicated Express order and payment routes.", tag: "ORDER" },
+            { step: "Payment Intent Layer", detail: "Stripe SDK is included; frontend emits a simulated payment ID and backend falls back to mock response without credentials.", tag: "SIMULATED" },
+            { step: "Reservation State Flow", detail: "Captures customer contact, date/time, guests, optional table, notes, and status (pending, confirmed, cancelled).", tag: "BOOKING" },
+          ],
+          table: {
+            headers: ["Workflow", "Current Repo Behavior"],
+            rows: [
+              ["Stripe Checkout", "SDK present; simulated payment ID & mock fallback"],
+              ["Availability Check", "Frontend returns available without conflict scan"],
+              ["Table Assignment", "Backend assigns a random table number"],
+            ],
+          },
+          callout: {
+            label: "HONEST IMPLEMENTATION BOUNDARY",
+            text: "Current checkout and reservation flows are record-level integrations—not a verified production Stripe payment gateway or live table-capacity engine.",
+            tone: "warning",
+          },
+        },
+      },
+      {
+        pageNumber: 7,
+        chapterNumber: "05",
+        chapterTitle: "Admin Workspace & Data Models",
+        content: {
+          heading: "Management Routes & 11 Mongoose Models",
+          subheading: "FOLIO 07 • ADMIN & DATA DESIGN",
+          secondaryKeyPoints: [
+            { label: "Product Management", text: "Product records, category links, images, availability, and admin operations." },
+            { label: "Order Management", text: "Order records, customer associations, operations, and status tracking." },
+            { label: "Reservation Mgmt", text: "Reservation records and pending / confirmed / cancelled status updates." },
+            { label: "Additional Resources", text: "Categories, coupons, blog content, and customer-related records." },
+          ],
+          table: {
+            headers: ["Core Model Group", "Mongoose Schemas"],
+            rows: [
+              ["Catalogue & Content", "Product, Category, Blog, Review"],
+              ["Commerce & Offers", "Cart, Order, Payment, Coupon"],
+              ["Users & Operations", "User, Wishlist, Reservation"],
+            ],
+          },
+          callout: {
+            label: "DOMAIN SEPARATION",
+            text: "Protected by authentication and admin-role middleware, backend route modules stay organized by domain rather than one monolithic controller.",
+            tone: "success",
+          },
+        },
+      },
+      {
+        pageNumber: 8,
+        chapterNumber: "06–07",
+        chapterTitle: "Security Review & Decisions",
+        content: {
+          heading: "Security Findings & Engineering Decisions",
+          subheading: "FOLIO 08 • SECURITY & TRADE-OFFS",
+          keyPoints: [
+            { label: "Auth & Config Gaps", text: "Fallback JWT secret in middleware, open CORS allowing all origins, mock Google OAuth, hardcoded registration OTP, and no real email password reset." },
+            { label: "Server Validation Gap", text: "Order creation currently accepts client-provided pricing and payment status; requires trusted server-side total recalculation and Stripe verification." },
+          ],
+          secondaryKeyPoints: [
+            { label: "React Context", text: "Centralizes Auth, Cart, Wishlist & Theme state." },
+            { label: "Modular Routes", text: "Separates backend APIs by domain." },
+            { label: "Mongoose Schemas", text: "Reusable typed models across 11 entities." },
+            { label: "TypeScript Everywhere", text: "Typed contracts across frontend & backend." },
+          ],
+        },
+      },
+      {
+        pageNumber: 9,
+        chapterNumber: "08",
+        chapterTitle: "Review, Roadmap & References",
+        content: {
+          heading: "Outcomes, Boundaries & Next Steps",
+          subheading: "FOLIO 09 • VERIFICATION & REFS",
+          metrics: [
+            { label: "Models", value: "11", context: "Mongoose schemas" },
+            { label: "Contexts", value: "4", context: "Shared React state" },
+            { label: "Payments", value: "Mock", context: "Simulated Stripe flow" },
+          ],
+          keyPoints: [
+            { label: "Not Yet Verified", text: "No live production deployment, real Stripe processing, verified Google OAuth, conflict-aware reservations, automated tests, or measured prod metrics." },
+            { label: "Priority Roadmap", text: "Verified OAuth & email OTP/reset → Remove fallback JWT secret & restrict CORS → Server-side pricing & Stripe checks → Slot capacity & automated tests." },
+          ],
+          bulletList: [
+            "backend/src/routes/auth.ts • middleware/auth.ts • models/{Product,Cart,Reservation}.ts",
+            "frontend/src/pages/{Checkout,Admin}.tsx • frontend/src & backend/src",
           ],
           links: [
             { label: "GitHub Repository", url: "https://github.com/P-PRAKASH-01/Cafe-shop", type: "github" },
@@ -1209,36 +1263,38 @@ export const PROJECT_BOOKS: ProjectBook[] = [
       },
     ],
     specimen: {
-      folioLeft: "FOLIO 12 • SPECIMEN PLATE",
-      artifactTitle: "ARTIFACT 06 // CAFE SHOP SPECIMEN",
+      folioLeft: "FOLIO 02 • SPECIMEN PLATE",
+      artifactTitle: "ARTIFACT 06 // BREW HAVEN PLATFORM SPECIMEN",
       paperType: "160 GSM Archival\nCOLD PRESSED LINEN",
       image: "/assets/projects/specimen-cafeshop.jpg",
-      figureCaption: "• Fig. 6.1 — Specialty Coffeehouse Storefront & Menu",
+      figureCaption: "• Fig. 6.0 — Brew Haven Cafe Ordering & Management Storefront",
       gamut: "WARM • ESPRESSO DCI-P3",
-      quote: "“Good hospitality begins the moment a visitor opens the menu.”",
-      quoteSource: "— Cafe Shop Design Notes, Volume VI",
+      quote:
+        "“Building a complete application is about connecting workflows, services, data models, and security boundaries—and knowing which parts are ready for real-world use.”",
+      quoteSource: "— Cafe Shop — Brew Haven • Engineering Takeaway",
       chromatics: [
         { name: "Espresso", hex: "#2C1810" },
         { name: "Crema Amber", hex: "#D97706" },
         { name: "Warm Linen", hex: "#FBF7F2" },
       ],
-      editionStamp: "ED. 01 / 2025",
-      badge: "WEB ENGINEERING",
+      editionStamp: "REPO STUDY / 2026",
+      badge: "FULL-STACK • MERN",
       badgeBg: "#4A2818",
       badgeText: "#FFFFFF",
-      folioRight: "FOLIO 13 • MONOGRAPH",
-      phase: "FRONTEND ENGINEERING • PHASE I",
-      monographTitle: "Cafe Shop: Storefront Craft",
-      role: { title: "Frontend Developer", subtitle: "UI Design & Web Build" },
-      cycle: { duration: "2 Weeks", subtitle: "Design to Repository" },
-      metric: { value: "0 KB", label: "Framework Overhead" },
+      folioRight: "FOLIO 03 • EXECUTIVE SUMMARY",
+      phase: "SECTION 01 • PROJECT OVERVIEW",
+      monographTitle: "Brew Haven: Full-Stack Cafe Platform",
+      role: { title: "Full-Stack Dev", subtitle: "React · Express · MongoDB" },
+      cycle: { duration: "Multi-Domain", subtitle: "Storefront & Admin API" },
+      metric: { value: "11 Models", label: "Mongoose Schemas" },
       dropCap: "C",
       monographParagraphs: [
-        "afe Shop was built to explore how warm editorial branding and lightweight frontend code can elevate a neighborhood coffeehouse storefront.",
-        "By keeping dependencies minimal and focusing on typography, photography, and responsive grid discipline, the experience loads rapidly and feels inviting on every device.",
+        "afe Shop (Brew Haven) is a full-stack web application designed around the complete digital experience of a cafe—bringing together product discovery, shopping cart management, customer accounts, order workflows, table reservations, and administrative operations in one codebase.",
+        "Rather than a static menu website, it separates a React, TypeScript, and Vite frontend from a Node.js and Express backend connected to MongoDB via 11 Mongoose models, with four shared React Context providers and JWT/bcryptjs authentication middleware.",
+        "This case study documents what the repository genuinely implements—including clearly noting simulated Stripe checkout behavior, mock OAuth/OTP paths, and random table assignment as improvement areas rather than production claims.",
       ],
-      tags: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
-      readingDuration: "4 min reading duration",
+      tags: ["React + TS", "Express API", "MongoDB", "Admin Workspace"],
+      readingDuration: "6 min reading duration",
     },
   },
 ];
